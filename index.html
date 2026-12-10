@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Should We Approach Creative Collaboration With AI?</title>
+<meta name="claude:search" content="An interactive essay set in APA style about AI as a creative tool, with a Continued Learning page where visitors add sources that taught them about AI. Readers open each section as a dropdown, read definition and hammer analogy text boxes, and click citations to jump to the references, project links and image sources below the essay. Text and images can be edited in place.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: an academic paper in APA style, made to move: clear, exact, easy to scan and accessible.
+   IDEA: an APA manuscript whose Level 1 and Level 2 headings fold open like an outline.
+   PICTURE: the essay's three photographs set as centred figures; text boxes ruled like a word processor's.
+   COLOUR and TYPE: black on white (white on near-black at night); Times New Roman with Tinos; title > Level 1 > Level 2 > Level 3 > body.
+   LAYOUT: one long double-spaced page of dropdown sections, then references, project links, image sources and AI disclosure. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121212);--ink:light-dark(#111111,#ececec);--soft:light-dark(#555555,#a6a6a6);
+--rule:light-dark(#111111,#d9d9d9);--acc:light-dark(#1f3a6e,#a9c1f5);--page:light-dark(#ffffff,#0b0d11);--band:light-dark(#e6eefa,#1c2536);--atint:light-dark(#f2f6fc,#161d2a);--teal:light-dark(#0e5c57,#7fd4cb);--plum:light-dark(#5a2a6d,#d6a9e8);--warm:light-dark(#7a4a00,#f0c062);--wtint:light-dark(#fdf6e6,#241d10);--shadow:0 1px 2px #1f3a6e14,0 10px 30px -12px #1f3a6e33;--wash:light-dark(#f5f6f8,#1b1d21);--hair:light-dark(#d4d4d4,#3a3a3a);--hi:light-dark(#fff3b0,#5a4c12);--link:light-dark(#1a3e8c,#9db8f2);--rose:light-dark(#8a2846,#f3a6bd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--shadow:0 1px 2px #0008,0 12px 30px -12px #000c}}
+:root[data-theme=dark]{--shadow:0 1px 2px #0008,0 12px 30px -12px #000c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--page);color:var(--ink);font:1.375rem/2 "Times New Roman",Tinos,Times,serif;overflow-x:clip}
+a{color:var(--link);text-underline-offset:3px}
+
+/* type hierarchy */
+h1.title{font-size:clamp(38px,5.4vw,60px);line-height:1.15;font-weight:700;text-align:center;text-wrap:balance;margin:12px auto 44px;max-width:42ch;padding-bottom:28px;border-bottom:4px double var(--acc);color:var(--acc)}
+h2{font-size:clamp(29px,3.4vw,38px);line-height:1.25;font-weight:700;text-align:center;text-wrap:balance;margin:0;color:var(--acc)}
+.fixed>h2::after{content:"";display:block;width:64px;height:3px;background:var(--acc);margin:12px auto 0}
+h3{font-size:clamp(25px,2.8vw,30px);line-height:1.3;font-weight:700;text-align:left;margin:0;color:var(--acc)}
+h4,h3.bh{font-size:20px;line-height:1.4;font-weight:700;text-align:left;margin:-16px -24px 14px;padding:10px 24px;background:var(--acc);color:var(--bg)}
+p{margin:0;text-indent:.5in}
+.big{font-size:clamp(25px,2.6vw,29px);line-height:1.8;text-indent:0;margin:12px 0}
+.ni{text-indent:0}
+
+/* page frame */
+.bar{position:fixed;top:0;left:0;height:4px;width:0;background:var(--acc);z-index:7;transition:width .1s linear}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:8px max(3vw,16px);background:color-mix(in srgb,var(--page) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--hair)}
+header .gap{flex:1}
+.ib{font:inherit;font-size:22px;line-height:1;width:44px;height:44px;display:inline-grid;place-items:center;border:2px solid var(--acc);background:var(--bg);color:var(--acc);cursor:pointer;text-decoration:none}
+.nav{font-size:19px;line-height:1;padding:12px 16px;border:2px solid var(--acc);color:var(--acc);font-weight:700;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.who{margin:0;text-indent:0;font-size:1.25rem;line-height:1.2;font-weight:700;color:var(--acc)}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.who{margin-left:clamp(8px,2vw,28px)!important}
+.tabs a{font-size:1.05rem;line-height:1.2;padding:10px 14px;min-height:44px;display:inline-flex;align-items:center;border-radius:999px;color:var(--acc);text-decoration:none;font-weight:700}
+.tabs a:hover{background:var(--band)}
+.tabs a[aria-current=page]{background:var(--acc);color:var(--bg)}
+body.learn-view #openAll,body.learn-view #closeAll,body.learn-view .outline{display:none}
+@media(min-width:1100px){body.learn-view main{grid-template-columns:minmax(0,1fr)}}
+#learning{max-width:1100px;width:100%;margin:0 auto}
+#learning .intro{text-indent:0;font-size:1.2em;line-height:1.8;text-align:center;max-width:60ch;margin:0 auto 28px}
+.addrow{display:flex;justify-content:center;margin:0 0 24px}
+.plus{width:72px;height:72px;border-radius:50%;border:none;background:var(--acc);color:var(--bg);font:400 48px/1 "Work Sans",system-ui,sans-serif;cursor:pointer;box-shadow:var(--shadow);transition:transform .2s}
+.plus:hover{transform:scale(1.06)}.plus[aria-expanded=true]{transform:rotate(45deg)}
+@media(prefers-reduced-motion:reduce){.plus,.plus:hover,.plus[aria-expanded=true]{transition:none;transform:none}}
+#resdlg{border:2px solid var(--acc);border-radius:16px;box-shadow:0 24px 60px #0005;padding:0;width:min(720px,calc(100% - 24px));max-height:calc(100vh - 24px);overflow:auto;background:var(--bg);color:var(--ink)}
+#resdlg::backdrop{background:#0b0d11b3}
+#resdlg:not([open]){display:none}
+#resdlg.fallback{position:fixed;inset:12px;margin:auto;height:fit-content;z-index:20}
+.resform{display:grid;gap:6px;padding:clamp(18px,3vw,32px);font-size:1.05rem;line-height:1.5}
+.res .meta{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:1rem;line-height:1.5}
+.res .meta dt{font-weight:700;color:var(--acc)}.res .meta dd{margin:0;overflow-wrap:anywhere}
+.resform label{font-weight:700;color:var(--acc);margin-top:10px}
+.resform input,.resform textarea,.resform select{font:inherit;font-size:1.05rem;padding:10px 12px;border:1.5px solid var(--soft);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+.resform input:focus-visible,.resform textarea:focus-visible{outline:3px solid var(--link);outline-offset:1px}
+.formrow{display:flex;gap:10px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+.formrow button{font:inherit;min-height:44px;padding:8px 22px;border-radius:999px;border:2px solid var(--acc);background:var(--bg);color:var(--acc);cursor:pointer;font-weight:700}
+.formrow .go{background:var(--acc);color:var(--bg)}
+.formrow button:disabled{opacity:.55;cursor:default}
+.resnote{text-align:center;color:var(--soft);font-size:1rem;line-height:1.5;min-height:1.5em;margin:0 0 12px}
+.reslist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:22px}
+.res{background:var(--bg);border:1px solid color-mix(in srgb,var(--acc) 14%,transparent);border-top:5px solid var(--acc);border-radius:12px;box-shadow:var(--shadow);padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;line-height:1.6;font-size:1.05rem}
+.res:nth-child(3n+2){border-top-color:var(--teal)}.res:nth-child(3n){border-top-color:var(--plum)}
+.res h2{font-size:1.3rem;line-height:1.3;text-align:left;margin:0;overflow-wrap:anywhere}
+.res h2 a{color:inherit;text-decoration-color:var(--acc)}
+.res .learned{text-indent:0;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.res img,.res video{width:100%;max-height:260px;object-fit:cover;border-radius:8px;background:var(--wash)}
+.res .acts{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:auto}
+.res .del{font:inherit;font-size:.95rem;min-height:40px;padding:4px 14px;border-radius:999px;border:1.5px solid var(--soft);background:var(--bg);color:var(--soft);cursor:pointer}
+.res .del:hover{border-color:var(--ink);color:var(--ink)}
+.res .ed{border-color:var(--acc);color:var(--acc);font-weight:700}
+.ib:hover,.nav:hover{background:var(--acc);color:var(--bg)}
+.ib:focus-visible,.nav:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+main{max-width:1760px;margin:0 auto;padding:clamp(24px,3vw,48px) max(2.5vw,14px) 120px;display:grid;grid-template-columns:minmax(0,1fr);gap:48px}
+@media(min-width:1100px){main{grid-template-columns:270px minmax(0,1fr)}}
+.outline{display:none}
+@media(min-width:1100px){.outline{display:block;position:sticky;top:84px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;font-size:18px;line-height:1.35;border-left:1px solid var(--hair)}}
+.outline a{display:block;padding:7px 0 7px 30px;margin-left:-1px;border-left:3px solid transparent;color:var(--soft);text-decoration:none;transition:color .2s,border-color .2s}
+.divider{border:0;border-top:2px solid var(--acc);margin:clamp(36px,5vw,64px) 0 clamp(20px,3vw,36px)}
+.outline .og{margin:0 0 6px;padding:8px 0 6px 16px;text-indent:0;font-weight:800;color:var(--soft);font-size:18px;letter-spacing:.1em;text-transform:uppercase;text-align:left;border-bottom:1px solid var(--hair)}
+.outline .og.sm{margin-top:16px;padding-top:14px;border-top:2px solid var(--acc)}
+.group{text-indent:0;margin:clamp(8px,2vw,16px) 0 clamp(20px,3vw,32px);font-weight:800;color:var(--soft);font-size:clamp(1.35rem,2.4vw,1.75rem);line-height:1.3;letter-spacing:.16em;text-transform:uppercase;text-align:center;display:flex;align-items:center;gap:clamp(12px,2vw,24px)}
+.group::before,.group::after{content:"";flex:1;border-top:2px solid var(--hair)}
+.golearn{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);border-color:var(--plum);border-left-width:6px;background:color-mix(in srgb,var(--plum) 7%,var(--bg));transition:transform .15s,box-shadow .15s}
+.golearn:hover{transform:translateY(-2px)}
+.golearn .gh{font-weight:700;font-size:1.3rem;color:var(--plum)}
+.golearn .gt{font-size:1.15rem;text-decoration:underline;text-decoration-color:var(--plum);text-underline-offset:4px}
+@media(prefers-reduced-motion:reduce){.golearn,.golearn:hover{transition:none;transform:none}}
+.outline a{border-left-color:color-mix(in srgb,var(--c,var(--soft)) 40%,transparent)}
+.outline a.l2{padding-left:46px;font-size:17px;display:none}.outline a.l2.show{display:block}
+.outline a:hover{color:var(--ink)}
+.outline a.on{color:var(--c);border-left-color:var(--c);font-weight:700}
+.outline a.part{color:var(--ink)}
+
+/* dropdown sections */
+.sec,.fixed{background:var(--bg);border-radius:14px;box-shadow:var(--shadow);margin:0 0 22px;border:1px solid color-mix(in srgb,var(--acc) 12%,transparent)}
+.sec{--px:clamp(16px,3vw,44px);--c:var(--soft);border-left:8px solid var(--c)}
+#introduction{--c:var(--acc)}#the-question{--c:var(--teal)}#three-features{--c:var(--plum)}#mindset{--c:var(--rose)}
+.sec>.hd>h2{color:var(--c)}.sec>.hd>.tog{border-color:var(--c);color:var(--c)}.sec.open>.hd>.tog,.sec.open>.hd>.tog:hover{background:var(--c);color:var(--bg)}
+.sec>.hd:hover>h2{text-decoration-color:var(--c)}
+.sec .tb:not(.hammer):not(.golearn){border-color:var(--c);background:color-mix(in srgb,var(--c) 6%,var(--bg))}.sec .tb h3.bh{background:var(--c)}
+.sec .thesis{border-color:var(--c);color:var(--c);background:color-mix(in srgb,var(--c) 9%,var(--bg))}
+.sec .lead{border-left-color:var(--c);background:color-mix(in srgb,var(--c) 7%,var(--bg))}
+.hd{display:flex;align-items:center;gap:16px;transition:background .25s}
+.sec>.hd{cursor:pointer}
+.hd>h2,.hd>h3{flex:1}
+.sec>.hd{padding:20px var(--px) 20px calc(var(--px) + 60px);border-radius:14px}
+.sec.open>.hd{position:sticky;top:61px;z-index:3;background:color-mix(in srgb,var(--c) 11%,var(--bg));border-bottom:2px solid var(--c);border-radius:0 14px 0 0}
+.sec>.hd:hover{background:color-mix(in srgb,var(--c) 11%,var(--bg))}
+.sec>.hd{border-radius:0 14px 14px 0}
+.sec>.hd:hover>h2{text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:7px}
+body.editing .hd{cursor:auto}
+.tog{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--acc);background:var(--bg);color:var(--acc);cursor:pointer;position:relative;padding:0}
+.tog::before{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:translate(-50%,-70%) rotate(45deg);transition:transform .25s}
+.open>.hd>.tog{background:var(--acc);color:var(--bg)}
+.open>.hd>.tog::before{transform:translate(-50%,-30%) rotate(225deg)}
+.tog:hover{background:var(--wash)}
+.open>.hd>.tog:hover{background:var(--acc)}
+.tog:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+.body{padding:22px var(--px) 44px}
+.open>.body:not([hidden]),.open>.panel:not([hidden]){animation:open .4s ease}
+@keyframes open{from{opacity:0;transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){.open>.body,.open>.panel{animation:none!important}}
+.sub{border:1px solid color-mix(in srgb,var(--c) 30%,transparent);border-left:6px solid var(--c);border-radius:10px;margin:18px 0 0;padding:0 clamp(14px,2.5vw,28px);background:var(--bg);transition:box-shadow .25s}
+.sub>.hd>h3{color:var(--c)}
+.sub .lead{border-left-color:var(--c);background:color-mix(in srgb,var(--c) 7%,var(--bg))}
+.sub{box-shadow:var(--shadow)}
+.sub>.hd{padding:16px 0;margin:0 calc(-1*clamp(14px,2.5vw,28px));padding-inline:clamp(14px,2.5vw,28px)}
+.sub>.hd{background:color-mix(in srgb,var(--c) 9%,var(--bg));border-bottom:1px solid color-mix(in srgb,var(--c) 35%,transparent);border-radius:0 10px 0 0}
+.sub .panel{padding:4px 0 28px}
+#three-features .sub{margin-top:clamp(32px,4vw,48px)}
+.num{display:inline-grid;place-items:center;width:1.55em;height:1.55em;border-radius:50%;background:var(--c,var(--acc));color:var(--bg);font-size:.78em;font-weight:700;line-height:1;margin-right:.55em;vertical-align:.12em;text-indent:0}
+.principles{list-style:none;margin:24px 0 8px;padding:0;display:grid;gap:12px}
+.principles a{display:flex;align-items:center;gap:16px;padding:14px 20px;border:1.5px solid var(--c);border-left-width:6px;border-radius:10px;background:color-mix(in srgb,var(--c) 6%,var(--bg));color:var(--ink);text-decoration:none;font-weight:700;line-height:1.45;box-shadow:var(--shadow)}
+.principles a:hover>span:last-child{text-decoration:underline;text-decoration-color:var(--c);text-underline-offset:4px}
+.principles .num{flex:none;margin:0;font-size:1rem;width:2em;height:2em}
+.outline .num{font-size:.75em;margin-right:.45em;vertical-align:.08em}
+
+/* text boxes */
+.tb{border:1.5px solid var(--acc);border-radius:8px;overflow:hidden;padding:16px 24px;margin:24px 0;background:var(--atint);box-shadow:var(--shadow)}
+.tb p{text-indent:0}
+.tb ul{list-style:none;margin:0;padding:0 0 0 .5in}
+.tb.hammer{background:var(--wtint);border-color:var(--warm);border-left-width:6px}
+.tb.hammer h4{background:var(--warm);color:var(--bg)}
+.lead{text-indent:0;font-style:italic;font-size:clamp(23px,2.4vw,26px);line-height:1.6;margin:6px 0 16px;padding:10px 18px;border-left:4px solid var(--acc);border-radius:0 8px 8px 0;background:var(--atint)}
+.thesis{text-indent:0;text-align:center;font-weight:700;font-size:clamp(25px,2.8vw,32px);line-height:1.4;margin:28px auto 8px;padding:20px 28px;border:2px solid var(--acc);border-radius:10px;background:var(--band);color:var(--acc);max-width:34ch;box-shadow:var(--shadow)}
+.eqline{text-indent:0;text-align:center;font-style:italic;margin:16px 0}
+.defbox .eqline{font-size:1.12em;margin:10px 0 4px}
+#introduction .body>p:first-child::first-letter{float:left;font-size:4.3em;line-height:.85;font-weight:700;padding:6px 10px 0 0}
+#introduction .body>p:first-child{text-indent:0}
+
+/* figures */
+figure{margin:32px auto;max-width:720px}
+.figrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.5vw,28px);margin:28px 0}
+.figrow figure{margin:0;max-width:none}
+.figrow img{aspect-ratio:3/2;object-fit:cover}
+@media(max-width:600px){.figrow{grid-template-columns:minmax(0,1fr)}}
+figcaption{display:flex;gap:10px;align-items:baseline;font-size:18px;line-height:1.5;padding-top:8px;color:var(--soft)}
+figcaption .cap{flex:1;font-style:italic}
+a.imgnum{flex:none;font-size:16px;font-weight:700;color:var(--soft);text-decoration:none;border:1px solid var(--hair);min-width:32px;height:32px;display:inline-grid;place-items:center;padding:0 5px}
+a.imgnum:hover,a.imgnum:focus-visible{color:var(--bg);background:var(--ink);border-color:var(--ink)}
+body.editing figcaption .cap{min-height:1.5em;min-width:12em}
+.nums .n{font-weight:700}
+figure img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:var(--shadow)}
+.proj{text-indent:0;margin:12px 0}
+
+/* references page */
+.fixed{padding:28px clamp(16px,3vw,44px) 36px;scroll-margin-top:80px}
+#ai-disclosure p{text-indent:0}
+.fixed>h2{margin:0 0 18px}
+.refs{list-style:none;padding:0;margin:0}
+.refs li{padding-left:.5in;text-indent:-.5in;overflow-wrap:anywhere}
+.refs li.flash{background:var(--hi);transition:background 1.2s}
+a.cite{color:inherit;text-decoration:underline dotted;text-decoration-thickness:1px}
+a.cite:hover{background:var(--hi)}
+
+/* editing (owner only: Shift + E) */
+#tools{display:none;position:fixed;right:max(3vw,16px);bottom:24px;z-index:6;background:var(--bg);border:1.5px solid var(--rule);padding:10px;gap:8px;flex-wrap:wrap;max-width:calc(100vw - 32px);font-size:16px;line-height:1.4}
+body.tools #tools{display:flex}
+#tools button{font:inherit;cursor:pointer;min-height:40px;padding:6px 14px;border:1px solid var(--rule);background:var(--bg);color:var(--ink)}
+#tools .msg{flex-basis:100%;color:var(--soft);margin:0;text-indent:0}
+body.editing [contenteditable=true]{outline:1px dashed var(--soft);outline-offset:3px}
+body.editing [contenteditable=true]:empty{min-height:2em}
+body.editing [contenteditable=true]:focus{outline:2px solid var(--link)}
+body.editing main img{cursor:pointer;outline:3px dashed var(--link)}
+#founddlg{position:fixed;inset:0;z-index:9;display:none;place-items:center;background:#0007;padding:16px;font-size:18px;line-height:1.5}
+#founddlg.on{display:grid}
+#founddlg .in{background:var(--bg);border:1.5px solid var(--rule);padding:22px;width:min(820px,100%)}
+#founddlg textarea{width:100%;font:16px/1.5 ui-monospace,Menlo,monospace;padding:10px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);margin:8px 0 12px}
+#founddlg .row{display:flex;gap:8px;justify-content:flex-end}
+#founddlg button{font:inherit;cursor:pointer;min-height:40px;padding:6px 14px;border:1px solid var(--rule);background:var(--bg);color:var(--ink)}
+#imgdlg{position:fixed;inset:0;z-index:9;display:none;place-items:center;background:#0007;padding:16px;font-size:18px;line-height:1.5}
+#imgdlg.on{display:grid}
+#imgdlg .in{background:var(--bg);border:1.5px solid var(--rule);padding:22px;width:min(440px,100%)}
+#imgdlg input[type=url]{width:100%;font:inherit;padding:10px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);margin:6px 0 12px}
+#imgdlg .row{display:flex;gap:8px;justify-content:flex-end}
+#imgdlg button{font:inherit;cursor:pointer;min-height:40px;padding:6px 14px;border:1px solid var(--rule);background:var(--bg);color:var(--ink)}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+@media(max-width:600px){body{font-size:1.1875rem}.sec>.hd{padding-left:var(--px)}.sec>.hd>h2{text-align:left}h4,h3.bh{margin:-12px -16px 12px;padding:8px 16px}p{text-indent:.35in}.tb{padding:12px 16px}.tb ul{padding-left:.25in}.refs li{padding-left:.35in;text-indent:-.35in}}
+</style>
+</head>
+<body>
+<div class="bar" id="bar" aria-hidden="true"></div>
+<header>
+  <nav class="tabs" aria-label="Pages"><a href="#essay" id="tabEssay">Essay</a><a href="#learning" id="tabLearn">Continued Learning</a></nav>
+  <span class="gap"></span>
+  <button class="ib" id="openAll" aria-label="Open all sections">+</button>
+  <button class="ib" id="closeAll" aria-label="Close all sections">−</button>
+  <p class="who">Jenny Long</p>
+</header>
+
+<main id="main">
+<nav class="outline" id="outline" aria-label="Outline"></nav>
+<div id="essay">
+<h1 class="title">How Should We Approach Creative Collaboration With AI?</h1>
+<p class="group">Essay</p>
+
+<section class="sec open" id="introduction"><div class="hd"><h2 id="introduction-h">Introduction</h2><button class="tog" type="button" aria-expanded="true" aria-controls="introduction-b" aria-labelledby="introduction-h"></button></div><div class="body" id="introduction-b" role="region" aria-labelledby="introduction-h">
+  <p>In the 1960 article “Man-Computer Symbiosis”, author J.C.R. Licklider grounds his understanding of the future of computers with the term symbiosis <a class="cite" href="#references" data-r="licklider">(1960)</a>. He begins with a description of the mutualistic relationship between a fig tree and wasp larvae <a class="cite" href="#references" data-r="licklider">(Licklider, 1960)</a>. He uses this to launch into an optimistic view about future cooperation between man and computer <a class="cite" href="#references" data-r="licklider">(Licklider, 1960)</a>. Sixty-five years later, N. Katherine Hayles <a class="cite" href="#references" data-r="hayles">(2025)</a> brings symbiosis back into the discussion, now offering warnings of ways this “symbiosis” has been and can be harmful, introducing parasitism.</p>
+  <p>Both authors ask us to consider our relationship to computers, yet I disagree with both for their use of the term symbiosis, at least from a biological perspective. Symbiosis, which etymologically comes from a Greek word meaning “living together”, is defined as a long-term relationship between two organisms <a class="cite" href="#references" data-r="dimijian">(Dimijian, 2000)</a>. Computers do not meet the criteria of an organism (although I feel the arguments looming).</p>
+  <p>I do, however, think it’s helpful to take the perspective of a naturalist when thinking about what role AI plays in our lives.</p>
+  <div class="figrow">
+    <figure><img src="images/licklider-console.jpg" alt="Three people reading a printout beside a tape-drive computer"><figcaption><a class="imgnum" href="#img-1" data-img="1" aria-label="Image source 1">1</a><span class="cap" data-k="cap-licklider"></span></figcaption></figure>
+    <figure><img src="images/goodall-young.jpg" alt="A young Jane Goodall crouching beside a chimpanzee on a forest path"><figcaption><a class="imgnum" href="#img-2" data-img="2" aria-label="Image source 2">2</a><span class="cap" data-k="cap-goodall-young"></span></figcaption></figure>
+  </div>
+  <p>Jane Goodall spent nearly 30 years in the Tanzanian jungle documenting the lives of chimpanzees. Here, she had her own symbiosis with a troop of chimps. The same year Licklider wrote his essay on symbiosis between man and computer, Goodall recorded the first chimpanzee, named David Greybeard, using blades of grass to fish for termites <a class="cite" href="#references" data-r="goodall">(Goodall, 1964)</a>. Until that time, tool use was a skill widely seen as a uniquely human trait <a class="cite" href="#references" data-r="goodall">(Goodall, 1964)</a>.</p>
+  <p>This work urged animal behaviorists and ecologists to define tool use. The result is this definition below.</p>
+  <div class="tb">
+    <h3 class="bh">Tool Use:</h3>
+    <p>“...an action that establishes a relationship among three items:</p>
+    <ul>
+      <li>(a) A subject, which is the organism that acts (also called the agent or actor).</li>
+      <li>(b) A tool, which is the mediating object (also called the agent of change).</li>
+      <li>(c) A target object, which is the thing to which the tool is applied (also called the object of change)” <a class="cite" href="#references" data-r="dani">(Dani &amp; Ramsey, 2025)</a></li>
+    </ul>
+  </div>
+  <figure><img src="images/stone-tool.jpg" alt="An early stone flake tool resting on sediment at an excavation site"><figcaption><a class="imgnum" href="#img-3" data-img="3" aria-label="Image source 3">3</a><span class="cap" data-k="cap-stone-tool"></span></figcaption></figure>
+  <p>Although symbiosis is reserved for organisms, tool use is just as important in nature's world. It is certainly important to Homo sapiens, considering we have the largest collection of tools of any living thing on Earth. Although other organisms use tools, we are unique in the extent and variety (from physical to cognitive) with which we use them, and the fact that we rely deeply on them for survival <a class="cite" href="#references" data-r="heersmink">(Heersmink, 2022)</a>. We are super-tool users, and we have been using tools for creativity for a long time—we have evidence of human tools made almost 3.4 million years ago <a class="cite" href="#references" data-r="mcpherron">(McPherron et al., 2010)</a>. These stone tools are believed to have been used for flesh removal from an animal, with later tools used for etching and engraving —both requiring creative problem solving <a class="cite" href="#references" data-r="mcpherron">(McPherron et al., 2010)</a>. Over the years, especially in the past five hundred years, our tool use to effect change has increased greatly.</p>
+</div></section>
+
+<section class="sec" id="the-question"><div class="hd"><h2 id="the-question-h">How Should AI Be Used in the Creative Process?</h2><button class="tog" type="button" aria-expanded="false" aria-controls="the-question-b" aria-labelledby="the-question-h"></button></div><div class="body" id="the-question-b" role="region" aria-labelledby="the-question-h" hidden>
+  <p>Using AI in the six weeks of creative generation, the evidence and documentation of each experience, and the supplemental readings have helped me see that our relationship with computers is not symbiotic but that of organisms and tools. And although highly complex and far from stones, arrows or a blade of grass, AI remains a tool.</p>
+  <p class="thesis">AI should be used as a tool in the creative process.</p>
+  <section class="sub" id="how-ai-is-a-tool"><div class="hd"><h3 id="how-ai-is-a-tool-h">How Is AI a Tool?</h3></div><div class="panel" id="how-ai-is-a-tool-b">
+  <div class="tb defbox">
+    <p>AI fits into the naturalist's definition of a tool:</p>
+    <p class="eqline">I (subject) used AI (agent of change) to create six projects (object of change).</p>
+  </div>
+  <p>The actions I took with AI were varied, and options for what to build were beyond the scope of any tool I have ever used, but AI remains the agent of change in the equation.</p>
+  </div></section>
+
+  <section class="sub" id="implications"><div class="hd"><h3 id="implications-h">Implications of Using the Word “Tool” for AI</h3></div><div class="panel" id="implications-b">
+  <p>Because of this classification as a tool, I argue we should stray from the words “collaborate” or “partner” when using AI in the process. Tarnoff's article about Joseph Weizenbaum, a pioneer of AI, aligns with this idea. It states that Weizenbaum believed “we cannot humanise AI because AI is irreducibly non-human” <a class="cite" href="#references" data-r="tarnoff">(Tarnoff, 2023)</a>.</p>
+  <p>Collaboration gives AI a humanizing quality that no other tool receives. A carpenter does not collaborate with a tape measure; a doctor does not refer to the MRI machine as their partner. Yet, I also do not consider Claude my classmate or a peer, in any setting, even in Vibe Coding.</p>
+  <p>I disagree with the second half of the statement in Tarnoff's article, however, which reads: “What you can do, however, is not make computers do (or mean) too much” <a class="cite" href="#references" data-r="tarnoff">(Tarnoff, 2023)</a>. Although tools are not human, they are used by us to make change in the world. These changes impact the Earth and its life.</p>
+  <p>I argue that we need to maintain AI as a tool, as a meaningful change maker.</p>
+  <p>Below are three ways, learned through the constructionist course about vibe coding, that I believe AI should be maintained as a tool in the creative process—not made to be something more human, or more alien.</p>
+  </div></section>
+
+</div></section>
+
+<section class="sec" id="three-features"><div class="hd"><h2 id="three-features-h">Principles for Maintaining AI as a Tool</h2><button class="tog" type="button" aria-expanded="false" aria-controls="three-features-b" aria-labelledby="three-features-h"></button></div><div class="body" id="three-features-b" role="region" aria-labelledby="three-features-h" hidden>
+  <p>Throughout the course, I found three principles through which we can maintain AI as a tool.</p>
+  <ol class="principles">
+    <li><a href="#control"><span class="num" aria-hidden="true">1</span><span>Human retains control over their intent and creative expression</span></a></li>
+    <li><a href="#context"><span class="num" aria-hidden="true">2</span><span>Human keeps uses the tool in a context that is purposeful</span></a></li>
+    <li><a href="#meaning"><span class="num" aria-hidden="true">3</span><span>Human understands how tool use makes an impact</span></a></li>
+  </ol>
+  <section class="sub" id="control"><div class="hd"><h3 id="control-h"><span class="num" aria-hidden="true">1</span>Control</h3></div><div class="panel" id="control-b">
+    <p class="lead">AI remains a tool for humans when it is under control.</p>
+    <p>This is related to Epstein et al.'s <a class="cite" href="#references" data-r="epstein">(2023)</a> idea of adapting the idea of “meaningful human control” for AI, stating, “a generative system should be capable of incorporating a human author’s intent into its output” (p. 4). While the argument discusses the design of AI systems themselves, being aware of the user's control in the creative process and maintaining it is important.</p>
+    <div class="tb hammer">
+      <h4>The Hammer Analogy Part 1</h4>
+      <p>Throughout the weeks, I found thinking about control through a simpler tool helpful for framing how to use AI. I will use a human’s use of a hammer. When using a hammer to build a structure of a house, the human has it firmer in their grasp. It does not just float out of their hands or grow legs and then run around hitting any nail (or, God forbid, drywall) it sees (although I would like to see that!).</p>
+      <p>To use a hammer appropriately, a human must understand both the capacity of the tool and the self. This may be a process of experiential learning. When using a hammer, most people don’t understand the physics of it, or the exact force with which to swing it. However, they have some intuition based on past experiences and adjust the forces based on how much they want the nail to move, and through trial and error.</p>
+    </div>
+    <p>In vibe coding, I do not have in-depth knowledge of coding or computer science. However, I could still have control if I generally understood the capacity/working of AI and myself.</p>
+    <p>While creating my week 1 project (<a href="https://claude.ai/artifact/5YkJG2kJKXJ4Sdu19aHBqa" target="_blank" rel="noopener">The Spider Club</a>), I lacked both understanding of AI and the ability to maintain control. I prepped a story that I wanted to create, and based on the examples I researched, had an idea of what it would look like. The resulting build was highly flawed and looked starkly different from what I imagined. I was unaware of the AI’s capacity to interpret my imagery descriptions as well as to interpret certain aspects of the story scope. I was also unaware of my ability to control the AI: for example, to supply it with a sketch or sample images.</p>
+    <p>The creative process was not fulfilling. I made something that was inaccurate to my vision. I was not in control, backed by the fact that the work with a generative system did not allow me self-expression. According to Epstein et al. <a class="cite" href="#references" data-r="epstein">(2023)</a>, I did not have meaningful human control while working with AI, which “is achieved if human creators can creatively express themselves through the generative system, leading to an outcome that aligns with their intentions and carries their personal, expressive signature” (p. 4).</p>
+    <p>However, I learned about the capacity of the tool and myself throughout the six weeks. By the last session, I had better “calibrated my swing,” so to speak, and was able to create an app that was more personally mine and more similar to my creative vision.</p>
+  </div></section>
+
+  <section class="sub" id="context"><div class="hd"><h3 id="context-h"><span class="num" aria-hidden="true">2</span>Context</h3></div><div class="panel" id="context-b">
+    <p class="lead">AI remains a tool for humans when it is used in an appropriate context.</p>
+    <p>A second feature needed to maintain AI as a tool is to use it in the appropriate context—appropriate context meaning a time when AI is needed to augment skill, to create something novel and/or useful.</p>
+    <p>I stumbled upon this feature of a tool because of personal feelings about clutter—I don’t like it. Over the six weeks, I was uncomfortable with copious amounts of running files, open chats, and new folders from vibe coding. Apart from aesthetics, my personal aversion to AI is creating projects in high numbers but with low quality. The new builds each week provided an opportunity to compare my feelings about each build, and to define what quality means to me. I uncovered two main criteria (1) the project must be relevant to someone, and (2) AI must fill a skill gap I do not possess with another tool (the correct context).</p>
+    <div class="tb hammer">
+      <h4>Hammer Analogy Part 2</h4>
+      <p>Even if one has a tool under control, they don’t use it or even bring it to contexts that don’t require it. At the risk of overdoing the hammer example, a construction worker does not use their hammer when building a gingerbread house or to press the button on the elevator (another hilarious visual).</p>
+    </div>
+    <p>In week 2, I built a page called <a href="https://jenniferlong568.github.io/stoplight-counter/" target="_blank" rel="noopener">Stop Running</a> to help me map out my running routes in order to avoid stoplights. Using an API was not something I could do without AI. In addition, I learned what an API is and how to use it, and I made a build that I use. I now have a deeper understanding of what is happening on the tech side of my job and have the potential to use APIs in the future. Plus, I don’t have to stop and start as frequently on my runs!</p>
+    <p>In contrast, during week 4, I built an app to determine what age groups are most likely to die in the White Mountains (<a href="https://claude.ai/artifact/7WK8FPkXeGAywVAHAZuEki" target="_blank" rel="noopener">White Mountain Deaths</a>). The data set was poor, and the app wasn’t relevant to me (I will be researching weather and safety precautions rather than historical death records indicating Benjamin Chandler died on Mount Washington of hypothermia in 1856). I learned about how AI manipulated data, but it was not a tool I needed to use for the context, nor was the product useful to me or others.</p>
+    <p>This is difficult because determining when to use a tool in creative processes or exploration can be difficult. The ideas of exploring or “tinkering” require exploration. During this stage, giving more thought to the two requirements can decrease the ratio of quantity to quality.</p>
+  </div></section>
+
+  <section class="sub" id="meaning"><div class="hd"><h3 id="meaning-h"><span class="num" aria-hidden="true">3</span>Impact</h3></div><div class="panel" id="meaning-b">
+    <p class="lead">AI remains a tool for humans when its ability to make change is realized.</p>
+    <p>In dismissal of computers from the symbiosis equation and the requirement of control over our tools, there is the risk of lowering the meaning and impact of computers and AI. In this sense, I agree with Hayles <a class="cite" href="#references" data-r="hayles">(2025)</a>, who states, “We Homo Sapiens like to see ourselves as the active ones in dominating our partnership… when nonhuman forces become cognitive and, in the case of computational media, powerfully so, the fantasies of control become risky and extreme, and they tempt people into experiments and arrangements they think they can control—until they can’t” (p. 14). A way to assuage this is to maintain that tools, no matter how simple or complex, need to be understood as change makers, as things that can affect other people.</p>
+    <p>It is unrealistic that all works of the creative process using AI are tools that work towards the common good. A lot of creative acts are for, or often start as, enjoyment and exploration. In this course, for “games” and “magic”. But a step towards the common good and protecting against harmful use is understanding the cost of use and the output’s potential to be used in the future. This is essential for AI use, which has steep environmental and sociological costs.</p>
+    <p>This is something that Weizenbaum thought about, “wrestling with the complexity” of the idea that many of his academic colleagues researching AI did not care about what purposes they would serve <a class="cite" href="#references" data-r="tarnoff">(Tarnoff, 2023)</a>.</p>
+    <div class="tb hammer">
+      <h4>Hammer Analogy Part 3</h4>
+      <p>Here we go with the hammer again. That construction worker, who did not ruin her gingerbread house or break the elevator, builds knowing what she makes has the potential of being used. Early humans' drawings on cave walls were likely looked at by entire groups of people. They were likely drawn to tell stories to others.</p>
+    </div>
+    <p>One way to fully understand the meaningfulness of a product of a creative process is collaboration with others. In this course, the required sharing builds in a public space and the collaborative environment for building and testing served this purpose.</p>
+    <p>The game creations helped illuminate the importance of collaboration. Will anyone play <a href="https://claude.ai/artifact/4qGoPUTZhWA6Zp63UZuMdv" target="_blank" rel="noopener">Dodge the Deans</a> again? Doubtful. But having others playtest it showed that it has the potential to be used.</p>
+    <p>Understanding the cost and consequences of an action is a part of what wisdom means. I think the Balance Theory of Wisdom is particularly apt for AI use in the creative process. In this theory, one with wisdom is able to balance timeframes (how should I balance short-term interests and long-term consequences?), interests (what are the implications for self, others and the larger community?), and environmental responses (what is the most appropriate context for this?) <a class="cite" href="#references" data-r="sternberg">(Sternberg, 1998)</a>.</p>
+    <p>Modern tools like AI are tricky for the human brain, from the evolutionary standpoint. We were made to consider and protect the people closest to us. Our. Yet, our tools now have far-reaching consequences across the entire planet. I found intentional learning through reading and media was essential to bring forward issues outside of my immediate environment, from the danger of automating racism to environmental and political destruction (<a class="cite" href="#references" data-r="benjamin">Benjamin, 2019</a>; <a class="cite" href="#references" data-r="hao">Hao, 2025</a>). Through this learning and discussion with my classmates, I feel I know more about the cost of this tool to us. I feel I move closer to an ability to consider these balances and the necessity for continued learning about this tool, especially due to the rapid developments of the tool's capability.</p>
+    <a class="tb golearn" href="#learning"><span class="gh">Continued Learning</span><span class="gt">Learning How to Use AI as a Tool →</span></a>
+  </div></section>
+
+</div></section>
+
+<section class="sec" id="mindset"><div class="hd"><h2 id="mindset-h">Conclusion</h2><button class="tog" type="button" aria-expanded="false" aria-controls="mindset-b" aria-labelledby="mindset-h"></button></div><div class="body" id="mindset-b" role="region" aria-labelledby="mindset-h" hidden>
+  <p>Goodall, who knew both of humans' ability to use tools destructively and of symbiosis, conveyed a message of optimism throughout her whole life. In her 2021 book <i>The Book of Hope: A Survival Guide for Trying Times</i>, she described the deep ways humans have harmed the Earth; yes at the end, she remained hopeful that collaboration between humans would help us reverse the damage.</p>
+  <figure><img src="images/goodall-older.webp" alt="An older Jane Goodall sitting beside an adult chimpanzee at a sanctuary enclosure"><figcaption><a class="imgnum" href="#img-4" data-img="4" aria-label="Image source 4">4</a><span class="cap" data-k="cap-goodall-older"></span></figcaption></figure>
+  <p>The argument that AI is a tool is optimistic; I believe in humans' ability to use AI. Once again, we have an extensive resume with them. I am also an optimist about the development of a collective wisdom. Having caution and verbalizing skepticism about using AI are signs of forethought and the ability to balance the interests of others and consider long-term consequences.</p>
+</div></section>
+
+<hr class="divider">
+<p class="group">Supporting Materials</p>
+<section class="sec" id="references"><div class="hd"><h2 id="references-h">References</h2><button class="tog" type="button" aria-expanded="false" aria-controls="references-b" aria-labelledby="references-h"></button></div><div class="body" id="references-b" role="region" aria-labelledby="references-h" hidden>
+  <ul class="refs">
+    <li data-r="licklider">Licklider, J. C. R. (1960). Man-computer symbiosis. <i>IRE Transactions on Human Factors in Electronics, HFE-1</i>(1), 4–11. <a href="https://doi.org/10.1109/THFE2.1960.4503259" target="_blank" rel="noopener">https://doi.org/10.1109/THFE2.1960.4503259</a></li>
+    <li data-r="hayles">Hayles, N. K. (2025). <i>Bacteria to AI: Human futures with our nonhuman symbionts</i>. University of Chicago Press.</li>
+    <li data-r="dimijian">Dimijian, G. G. (2000). Evolving together: The biology of symbiosis, part 1. <i>Baylor University Medical Center Proceedings, 13</i>(3), 217–226. <a href="https://doi.org/10.1080/08998280.2000.11927677" target="_blank" rel="noopener">https://doi.org/10.1080/08998280.2000.11927677</a></li>
+    <li data-r="goodall">Goodall, J. (1964). Tool-using and aimed throwing in a community of free-living chimpanzees. <i>Nature, 201</i>(4926), 1264–1266. <a href="https://doi.org/10.1038/2011264a0" target="_blank" rel="noopener">https://doi.org/10.1038/2011264a0</a></li>
+    <li data-r="dani">Dani, G., &amp; Ramsey, G. (2025). Tool use beyond humans. <i>Philosophy of Science, 92</i>(4), 883–899. <a href="https://doi.org/10.1017/psa.2025.21" target="_blank" rel="noopener">https://doi.org/10.1017/psa.2025.21</a></li>
+    <li data-r="mcpherron">McPherron, S. P., Alemseged, Z., Marean, C. W., Wynn, J. G., Reed, D., Geraads, D., Bobe, R., &amp; Béarat, H. A. (2010). Evidence for stone-tool-assisted consumption of animal tissues before 3.39 million years ago at Dikika, Ethiopia. <i>Nature, 466</i>(7308), 857–860. <a href="https://doi.org/10.1038/nature09248" target="_blank" rel="noopener">https://doi.org/10.1038/nature09248</a></li>
+    <li data-r="tarnoff">Tarnoff, B. (2023, July 25). "A certain danger lurks there": How the inventor of the first chatbot turned against AI. <i>The Guardian</i>. <a href="https://www.theguardian.com/technology/2023/jul/25/joseph-weizenbaum-inventor-eliza-chatbot-turned-against-artificial-intelligence-ai" target="_blank" rel="noopener">https://www.theguardian.com/technology/2023/jul/25/joseph-weizenbaum-inventor-eliza-chatbot-turned-against-artificial-intelligence-ai</a></li>
+    <li data-r="epstein">Epstein, Z., Hertzmann, A., Herman, L., Mahari, R., Frank, M. R., Groh, M., Schroeder, H., Smith, A., Akten, M., Fjeld, J., Farid, H., Leach, N., Pentland, A., &amp; Russakovsky, O. (2023). <i>Art and the science of generative AI: A deeper dive</i> [Preprint]. arXiv. <a href="https://doi.org/10.48550/arXiv.2306.04141" target="_blank" rel="noopener">https://doi.org/10.48550/arXiv.2306.04141</a></li>
+    <li data-r="sternberg">Sternberg, R. J. (1998). A balance theory of wisdom. <i>Review of General Psychology, 2</i>(4), 347–365. <a href="https://doi.org/10.1037/1089-2680.2.4.347" target="_blank" rel="noopener">https://doi.org/10.1037/1089-2680.2.4.347</a></li>
+    <li data-r="heersmink">Heersmink, R. (2022). Human uniqueness in using tools and artifacts: Flexibility, variety, complexity. <i>Synthese, 200</i>(6), Article 442. <a href="https://doi.org/10.1007/s11229-022-03892-8" target="_blank" rel="noopener">https://doi.org/10.1007/s11229-022-03892-8</a></li>
+    <li data-r="hao">Hao, K. (2025). Epilogue. In <i>Empire of AI: Dreams and nightmares in Sam Altman's OpenAI</i> (pp. 409–421). Penguin Press.</li>
+    <li data-r="benjamin">Benjamin, R. (2019). Automating anti-Blackness. In <i>Race after technology: Abolitionist tools for the New Jim Code</i> (pp. 63–69). Polity.</li>
+  </ul>
+</div></section>
+
+<section class="sec" id="project-links"><div class="hd"><h2 id="project-links-h">Project Links</h2><button class="tog" type="button" aria-expanded="false" aria-controls="project-links-b" aria-labelledby="project-links-h"></button></div><div class="body" id="project-links-b" role="region" aria-labelledby="project-links-h" hidden>
+  <ul class="refs">
+    <li>The Spider Club: <a href="https://claude.ai/artifact/5YkJG2kJKXJ4Sdu19aHBqa" target="_blank" rel="noopener">https://claude.ai/artifact/5YkJG2kJKXJ4Sdu19aHBqa</a></li>
+    <li>Stop Running: <a href="https://jenniferlong568.github.io/stoplight-counter/" target="_blank" rel="noopener">https://jenniferlong568.github.io/stoplight-counter/</a></li>
+    <li>White Mountain Deaths: <a href="https://claude.ai/artifact/7WK8FPkXeGAywVAHAZuEki" target="_blank" rel="noopener">https://claude.ai/artifact/7WK8FPkXeGAywVAHAZuEki</a></li>
+    <li>Dodge the Deans: <a href="https://claude.ai/artifact/4qGoPUTZhWA6Zp63UZuMdv" target="_blank" rel="noopener">https://claude.ai/artifact/4qGoPUTZhWA6Zp63UZuMdv</a></li>
+  </ul>
+</div></section>
+
+<section class="sec" id="image-sources"><div class="hd"><h2 id="image-sources-h">Image Sources</h2><button class="tog" type="button" aria-expanded="false" aria-controls="image-sources-b" aria-labelledby="image-sources-h"></button></div><div class="body" id="image-sources-b" role="region" aria-labelledby="image-sources-h" hidden>
+  <ol class="refs nums">
+    <li id="img-1"><span class="n">1.</span> <a href="https://www.couriermail.com.au/news/queensland/mackay/business/the-intergalactic-network-is-here-its-just-not-intergalactic-yet/news-story/3fabf1aed468894ed75ed71d7bd161d4" target="_blank" rel="noopener">https://www.couriermail.com.au/news/queensland/mackay/business/the-intergalactic-network-is-here-its-just-not-intergalactic-yet/news-story/3fabf1aed468894ed75ed71d7bd161d4</a></li>
+    <li id="img-2"><span class="n">2.</span> <a href="https://cdn.historycollection.com/wp-content/uploads/2019/10/25-the-primatologist-jane-goodall-with-david-greybeard-1970s.-twitter.jpg" target="_blank" rel="noopener">https://cdn.historycollection.com/wp-content/uploads/2019/10/25-the-primatologist-jane-goodall-with-david-greybeard-1970s.-twitter.jpg</a></li>
+    <li id="img-3"><span class="n">3.</span> <a href="https://th-thumbnailer.cdn-si-edu.com/Yn0E9oeuHAZMQ1cKn00tb-IKNiw=/1026x684/https://tf-cmsv2-smithsonianmag-media.s3.amazonaws.com/filer/1c/3b/1c3bc28d-b65a-429d-a3ad-97d018646972/tool-in-situ-being-unearthed-at-excavation_3_edit.jpg" target="_blank" rel="noopener">https://th-thumbnailer.cdn-si-edu.com/Yn0E9oeuHAZMQ1cKn00tb-IKNiw=/1026x684/https://tf-cmsv2-smithsonianmag-media.s3.amazonaws.com/filer/1c/3b/1c3bc28d-b65a-429d-a3ad-97d018646972/tool-in-situ-being-unearthed-at-excavation_3_edit.jpg</a></li>
+    <li id="img-4"><span class="n">4.</span> <a href="https://cdn.britannica.com/27/163227-050-753FE634/Jane-Goodall-chimpanzee-Congo-Tchimpounga-Chimpanzee-Rehabilitation.jpg" target="_blank" rel="noopener">https://cdn.britannica.com/27/163227-050-753FE634/Jane-Goodall-chimpanzee-Congo-Tchimpounga-Chimpanzee-Rehabilitation.jpg</a></li>
+  </ol>
+</div></section>
+
+<section class="sec" id="ai-disclosure"><div class="hd"><h2 id="ai-disclosure-h">AI Disclosure</h2><button class="tog" type="button" aria-expanded="false" aria-controls="ai-disclosure-b" aria-labelledby="ai-disclosure-h"></button></div><div class="body" id="ai-disclosure-b" role="region" aria-labelledby="ai-disclosure-h" hidden>
+  <p data-k="ai-disclosure">AI (Grammarly and Claude) was used for spelling and grammar checks. I’m sure it missed a few things.</p>
+<p>AI was used to build this website.</p>
+<p>AI was not used for any research or writing.</p>
+</div></section>
+</div>
+
+<div id="learning" hidden>
+<h1 class="title">Learning How to Use AI as a Tool</h1>
+<p class="intro">I concluded through my experience in this course that the way humans learn to use a tool is through collaboration and intentional learning. This page is for recommendations about texts, media, or experiences that taught you about AI. Add a source of learning by clicking the “+” button.</p>
+<div class="addrow"><button class="plus" id="addres" type="button" aria-label="Add a source of learning" aria-haspopup="dialog" aria-controls="resdlg">+</button></div>
+<dialog id="resdlg" aria-label="Add a source of learning">
+<form id="resform" class="resform">
+  <label for="rtitle">Title</label>
+  <input id="rtitle" name="title" required maxlength="200" autocomplete="off">
+  <label for="rform">Form of media</label>
+  <input id="rform" name="form" maxlength="120" autocomplete="off">
+  <label for="raccess">How to access</label>
+  <input id="raccess" name="access" maxlength="300" autocomplete="off">
+  <label for="rurl">Link</label>
+  <input id="rurl" name="url" type="url" placeholder="https://" autocomplete="off">
+  <label for="rfile">Or upload a file</label>
+  <input id="rfile" name="file" type="file" accept="image/*,video/*,application/pdf,text/plain">
+  <label for="rlearn">What did you learn and how will it help you approach tool/AI use?</label>
+  <textarea id="rlearn" name="learned" required rows="5" maxlength="3000"></textarea>
+  <div class="formrow"><button type="submit" class="go" id="rsubmit">Add</button><button type="button" id="rcancel">Cancel</button></div>
+</form>
+</dialog>
+<div id="resnote" class="resnote" role="status" aria-live="polite"></div>
+<div id="reslist" class="reslist"></div>
+</div>
+</main>
+
+<div id="tools" role="toolbar" aria-label="Editing">
+  <button id="edit">Edit text &amp; images</button>
+  <button id="save">Save</button>
+  <button id="export">Download HTML</button>
+  <button id="copy">Copy HTML</button>
+  <button id="found">Show saved edits</button>
+  <button id="reset">Reset edits</button>
+  <p class="msg" id="msg">Press Shift + E to hide these tools. In edit mode, click text to type (it saves automatically), click an image to replace it.</p>
+</div>
+
+<div id="founddlg" role="dialog" aria-modal="true" aria-labelledby="foundh">
+  <div class="in">
+    <p id="foundh" class="ni"><b>Saved edits found in this browser</b></p>
+    <textarea id="foundtxt" readonly rows="14" aria-labelledby="foundh"></textarea>
+    <div class="row"><button id="foundcopy">Copy all</button><button id="foundclose">Close</button></div>
+  </div>
+</div>
+
+<div id="imgdlg" role="dialog" aria-modal="true" aria-labelledby="imgh">
+  <div class="in">
+    <p id="imgh" class="ni"><b>Replace image</b></p>
+    <p class="ni"><input type="file" id="imgfile" accept="image/*"></p>
+    <label for="imgurl">…or paste an image address</label>
+    <input type="url" id="imgurl" placeholder="https://…">
+    <div class="row"><button id="imgcancel">Cancel</button><button id="imgok">Use this image</button></div>
+  </div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const KEY='essay-edits-2';
+const secs=$$('#essay .sec');
+function setOpen(sc,on){const b=sc.querySelector(':scope>.body, :scope>.panel'),t=sc.querySelector(':scope>.hd>.tog');
+  sc.classList.toggle('open',on);if(b)b.hidden=!on;if(t)t.setAttribute('aria-expanded',on?'true':'false');if(typeof prog==='function'){prog();active()}}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('.tog');
+  const h=!t&&!editing()&&e.target.closest('.sec>.hd');
+  const sc=(t||h)&&(t||h).closest('.sec');
+  if(sc)setOpen(sc,!sc.classList.contains('open'));
+});
+const editing=()=>document.body.classList.contains('editing');
+
+// open / close all
+$('#openAll').onclick=()=>secs.forEach(d=>setOpen(d,true));
+$('#closeAll').onclick=()=>secs.forEach(d=>setOpen(d,false));
+
+// reading progress
+const bar=$('#bar');
+function prog(){const h=document.documentElement.scrollHeight-innerHeight;bar.style.width=(h>0?Math.min(100,scrollY/h*100):0)+'%'}
+addEventListener('scroll',prog,{passive:true});addEventListener('resize',prog);
+
+// outline built from the essay's own headings
+const out=$('#outline');
+const navs=$$('#essay .sec, #essay .sub, #essay .fixed');
+const PC={introduction:'--acc','the-question':'--teal','three-features':'--plum',mindset:'--rose'};
+out.innerHTML=navs.map(d=>{const h=d.querySelector(':scope>.hd>h2, :scope>.hd>h3, :scope>h2');
+  const lab=d.id===navs[0].id?'<p class="og">Essay</p>':d.id==='references'?'<p class="og sm">Supporting Materials</p>':'';
+  const part=d.closest('.sec')?.id||d.id;
+  return lab+`<a href="#${d.id}" class="${d.classList.contains('sub')?'l2':'l1'}" data-id="${d.id}" data-part="${part}" style="--c:var(${PC[part]||'--soft'})">${h.innerHTML}</a>`}).join('');
+out.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();
+  const d=document.getElementById(a.dataset.id);openTo(d);history.replaceState(null,'','#'+d.id);d.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+const links=$$('#outline a');
+function active(){let cur=null;for(const d of navs){if(d.offsetParent===null)continue;const r=d.getBoundingClientRect();if(r.top<160)cur=d.id}
+  const part=cur&&document.getElementById(cur).closest('.sec')?.id;
+  links.forEach(a=>{a.classList.toggle('on',a.dataset.id===cur);a.classList.toggle('part',a.dataset.part===part&&a.dataset.id!==cur);if(a.classList.contains('l2'))a.classList.toggle('show',a.dataset.part===part)});
+  bar.style.background=`var(${PC[part]||'--acc'})`}
+addEventListener('scroll',active,{passive:true});
+
+// gentle reveal of paragraphs, boxes and figures
+const rv=$$('#essay .body>p, #essay .panel>p, #essay .tb, #essay figure');
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{rootMargin:'0px 0px -40px 0px'}):null;
+rv.forEach(el=>{if(io){el.classList.add('rv');io.observe(el)}});
+
+// essay / references views
+function openTo(el){const d=el.closest('.sec');if(d)setOpen(d,true)}
+function fromHash(){
+  const id=location.hash.slice(1),el=id&&document.getElementById(id);
+  const learn=!!el&&(el.id==='learning'||!!el.closest('#learning'));
+  $('#essay').hidden=learn;$('#learning').hidden=!learn;document.body.classList.toggle('learn-view',learn);
+  $('#tabEssay').toggleAttribute('aria-current',!learn);$('#tabLearn').toggleAttribute('aria-current',learn);
+  if($('#tabEssay').hasAttribute('aria-current'))$('#tabEssay').setAttribute('aria-current','page');
+  if($('#tabLearn').hasAttribute('aria-current'))$('#tabLearn').setAttribute('aria-current','page');
+  if(el&&el.id!=='essay'&&el.id!=='learning'){openTo(el);el.scrollIntoView()}else scrollTo(0,0);
+  prog();
+}
+addEventListener('hashchange',fromHash);
+document.addEventListener('click',e=>{
+  const n=e.target.closest('a.imgnum');
+  if(n&&!editing()){
+    e.preventDefault();history.replaceState(null,'','#img-'+n.dataset.img);
+    const li=document.getElementById('img-'+n.dataset.img);if(li)openTo(li);
+    if(li){setTimeout(()=>li.scrollIntoView({block:'center'}),30);li.classList.add('flash');setTimeout(()=>li.classList.remove('flash'),1800)}
+  }
+  const c=e.target.closest('a.cite');
+  if(c&&!editing()){
+    e.preventDefault();history.replaceState(null,'','#references');
+    const li=$(`.refs li[data-r="${c.dataset.r}"]`);if(li)openTo(li);
+    if(li){setTimeout(()=>li.scrollIntoView({block:'center'}),30);li.classList.add('flash');setTimeout(()=>li.classList.remove('flash'),1800)}
+  }
+});
+document.addEventListener('keydown',e=>{
+  if(e.target.isContentEditable||/INPUT|TEXTAREA/.test(e.target.tagName))return;
+  if(e.key==='E'&&e.shiftKey)document.body.classList.toggle('tools');
+});
+
+// editing: each edit is stored under its element's original text, so later page updates keep it
+const norm=t=>t.replace(/\s+/g,' ').trim();
+const fnv=t=>{let h=0x811c9dc5;for(let i=0;i<t.length;i++)h=Math.imul(h^t.charCodeAt(i),16777619)>>>0;return h.toString(16)};
+const tmp=document.createElement('div');
+const textOf=h=>{tmp.innerHTML=h;return norm(tmp.textContent)};
+const editable=$$('main h1, main h2, main h3, main h4, main p, main li, main figcaption .cap');
+const imgs=$$('main img');
+const seen={},keyOf=new Map(),defHTML=new Map();
+editable.forEach(el=>{let k=el.dataset.k;if(!k){const b='h'+fnv(norm(el.textContent));seen[b]=seen[b]||0;k=b+'_'+seen[b]++}keyOf.set(el,k);defHTML.set(el,el.innerHTML)});
+const imgDef=imgs.map(im=>im.getAttribute('src'));
+const OLD={"essay-edits-v8":{"t":{"0":["28e4f758","h28e4f758_0"],"1":["65803a19","h65803a19_0"],"2":["193642e3","h193642e3_0"],"3":["27743edb","h27743edb_0"],"4":["506461ea","h506461ea_0"],"5":["811c9dc5","cap-licklider"],"6":["811c9dc5","cap-goodall-young"],"7":["a2717500","ha2717500_0"],"8":["981d4ed8","h981d4ed8_0"],"9":["6cf6476a","h6cf6476a_0"],"10":["8bb4b923","h8bb4b923_0"],"11":["7bea762d","h7bea762d_0"],"12":["2ce1e106","h2ce1e106_0"],"13":["edf290c","hedf290c_0"],"14":["811c9dc5","cap-stone-tool"],"15":["e53c1df2","he53c1df2_0"],"16":["c7637999","hc7637999_0"],"17":["f9dc458b","hf9dc458b_0"],"18":["725ec33f","h725ec33f_0"],"19":["d09e1e3f","hd09e1e3f_0"],"20":["bf8c6e0e","hbf8c6e0e_0"],"21":["b1c559d9","hb1c559d9_0"],"22":["b7cf6b5","hb7cf6b5_0"],"23":["d4758d37","hd4758d37_0"],"24":["c7433eb6","hc7433eb6_0"],"25":["1e1a0865","h1e1a0865_0"],"26":["b1173bb2","hb1173bb2_0"],"27":["d73f2d7b","hd73f2d7b_0"],"28":["4334d79d","h4334d79d_0"],"29":["847d0282","h847d0282_0"],"30":["675bbe92","h675bbe92_0"],"31":["9de69aba","h9de69aba_0"],"32":["e28c45be","he28c45be_0"],"33":["2a4122a7","h2a4122a7_0"],"34":["573a4269","h573a4269_0"],"35":["7c6e84b7","h7c6e84b7_0"],"36":["86060556","h86060556_0"],"37":["7fc52ffb","h7fc52ffb_0"],"38":["832016c9","h832016c9_0"],"39":["5ea302b","h5ea302b_0"],"40":["b571848b","hb571848b_0"],"41":["eb4796ef","heb4796ef_0"],"42":["2abd10cc","h2abd10cc_0"],"43":["b315e26e","hb315e26e_0"],"44":["bcf03a4b","hbcf03a4b_0"],"45":["a50c4e2d","ha50c4e2d_0"],"46":["2b610f3e","h2b610f3e_0"],"47":["95f865cf","h95f865cf_0"],"48":["c670cc3d","hc670cc3d_0"],"49":["203a65d6","h203a65d6_0"],"50":["c0fddb75","hc0fddb75_0"],"51":["91df2d0c","h91df2d0c_0"],"52":["5778059f","h5778059f_0"],"53":["57b825b5","h57b825b5_0"],"54":["d48cad8d","hd48cad8d_0"],"55":["b3665aa4","hb3665aa4_0"],"56":["41fe32e9","h41fe32e9_0"],"57":["94f8643c","h94f8643c_0"],"58":["da111fcb","hda111fcb_0"],"59":["1347371d","h1347371d_0"],"60":["14bbc470","h14bbc470_0"],"61":["7a2a80b2","h7a2a80b2_0"],"62":["567b7f7c","h567b7f7c_0"],"63":["92a7fff4","h92a7fff4_0"],"64":["811c9dc5","cap-goodall-older"],"65":["b96cd72c","hb96cd72c_0"],"66":["29bcf570","h29bcf570_0"],"67":["811c9dc5","ai-disclosure"],"68":["dc0b6beb","hdc0b6beb_0"],"69":["32a3eee5","h32a3eee5_0"],"70":["6d68c15f","h6d68c15f_0"],"71":["9179475a","h9179475a_0"],"72":["3aab2439","h3aab2439_0"],"73":["7ce811a5","h7ce811a5_0"],"74":["8c58f3f","h8c58f3f_0"],"75":["ebd5d7c4","hebd5d7c4_0"],"76":["abb73711","habb73711_0"],"77":["e311e13f","he311e13f_0"],"78":["81c7c5b","h81c7c5b_0"],"79":["cd28c893","hcd28c893_0"],"80":["2e85dadd","h2e85dadd_0"],"81":["9302f12f","h9302f12f_0"],"82":["3a8a806a","h3a8a806a_0"],"83":["4a6e73d3","h4a6e73d3_0"],"84":["63264af0","h63264af0_0"],"85":["23d56018","h23d56018_0"],"86":["a6f64067","ha6f64067_0"],"87":["6ae2a809","h6ae2a809_0"],"88":["b34af7e3","hb34af7e3_0"]},"i":["images/licklider.jpg","images/goodall-young.jpg","images/stone-tool.jpg","images/goodall-older.webp"]},"essay-edits-v7":{"t":{"0":["28e4f758","h28e4f758_0"],"1":["65803a19","h65803a19_0"],"2":["193642e3","h193642e3_0"],"3":["27743edb","h27743edb_0"],"4":["506461ea","h506461ea_0"],"5":["a2717500","ha2717500_0"],"6":["981d4ed8","h981d4ed8_0"],"7":["6cf6476a","h6cf6476a_0"],"8":["8bb4b923","h8bb4b923_0"],"9":["7bea762d","h7bea762d_0"],"10":["2ce1e106","h2ce1e106_0"],"11":["edf290c","hedf290c_0"],"12":["e53c1df2","he53c1df2_0"],"13":["c7637999","hc7637999_0"],"14":["f9dc458b","hf9dc458b_0"],"15":["725ec33f","h725ec33f_0"],"16":["d09e1e3f","hd09e1e3f_0"],"17":["bf8c6e0e","hbf8c6e0e_0"],"18":["b1c559d9","hb1c559d9_0"],"19":["b7cf6b5","hb7cf6b5_0"],"20":["d4758d37","hd4758d37_0"],"21":["c7433eb6","hc7433eb6_0"],"22":["1e1a0865","h1e1a0865_0"],"23":["b1173bb2","hb1173bb2_0"],"24":["d73f2d7b","hd73f2d7b_0"],"25":["4334d79d","h4334d79d_0"],"26":["847d0282","h847d0282_0"],"27":["675bbe92","h675bbe92_0"],"28":["9de69aba","h9de69aba_0"],"29":["e28c45be","he28c45be_0"],"30":["2a4122a7","h2a4122a7_0"],"31":["573a4269","h573a4269_0"],"32":["7c6e84b7","h7c6e84b7_0"],"33":["86060556","h86060556_0"],"34":["7fc52ffb","h7fc52ffb_0"],"35":["832016c9","h832016c9_0"],"36":["5ea302b","h5ea302b_0"],"37":["b571848b","hb571848b_0"],"38":["eb4796ef","heb4796ef_0"],"39":["2abd10cc","h2abd10cc_0"],"40":["b315e26e","hb315e26e_0"],"41":["bcf03a4b","hbcf03a4b_0"],"42":["a50c4e2d","ha50c4e2d_0"],"43":["2b610f3e","h2b610f3e_0"],"44":["95f865cf","h95f865cf_0"],"45":["c670cc3d","hc670cc3d_0"],"46":["203a65d6","h203a65d6_0"],"47":["c0fddb75","hc0fddb75_0"],"48":["91df2d0c","h91df2d0c_0"],"49":["5778059f","h5778059f_0"],"50":["57b825b5","h57b825b5_0"],"51":["d48cad8d","hd48cad8d_0"],"52":["b3665aa4","hb3665aa4_0"],"53":["41fe32e9","h41fe32e9_0"],"54":["94f8643c","h94f8643c_0"],"55":["da111fcb","hda111fcb_0"],"56":["1347371d","h1347371d_0"],"57":["14bbc470","h14bbc470_0"],"58":["7a2a80b2","h7a2a80b2_0"],"59":["567b7f7c","h567b7f7c_0"],"60":["92a7fff4","h92a7fff4_0"],"61":["b96cd72c","hb96cd72c_0"],"62":["29bcf570","h29bcf570_0"],"63":["811c9dc5","ai-disclosure"],"64":["dc0b6beb","hdc0b6beb_0"],"65":["32a3eee5","h32a3eee5_0"],"66":["6d68c15f","h6d68c15f_0"],"67":["9179475a","h9179475a_0"],"68":["3aab2439","h3aab2439_0"],"69":["7ce811a5","h7ce811a5_0"],"70":["8c58f3f","h8c58f3f_0"],"71":["ebd5d7c4","hebd5d7c4_0"],"72":["abb73711","habb73711_0"],"73":["e311e13f","he311e13f_0"],"74":["81c7c5b","h81c7c5b_0"],"75":["cd28c893","hcd28c893_0"],"76":["2e85dadd","h2e85dadd_0"],"77":["9302f12f","h9302f12f_0"],"78":["3a8a806a","h3a8a806a_0"],"79":["4a6e73d3","h4a6e73d3_0"],"80":["63264af0","h63264af0_0"],"81":["825e4371","ha6f64067_0"],"82":["a3c1957e","h6ae2a809_0"],"83":["2a65c1b3","hb34af7e3_0"]},"i":["images/goodall-young.jpg","images/stone-tool.jpg","images/goodall-older.webp"]},"essay-edits-v6":{"t":{"0":["28e4f758","h28e4f758_0"],"1":["65803a19","h65803a19_0"],"2":["193642e3","h193642e3_0"],"3":["27743edb","h27743edb_0"],"4":["506461ea","h506461ea_0"],"5":["a2717500","ha2717500_0"],"7":["981d4ed8","h981d4ed8_0"],"8":["6cf6476a","h6cf6476a_0"],"9":["8bb4b923","h8bb4b923_0"],"10":["7bea762d","h7bea762d_0"],"11":["2ce1e106","h2ce1e106_0"],"12":["edf290c","hedf290c_0"],"13":["e53c1df2","he53c1df2_0"],"14":["c7637999","hc7637999_0"],"15":["f9dc458b","hf9dc458b_0"],"16":["725ec33f","h725ec33f_0"],"17":["d09e1e3f","hd09e1e3f_0"],"18":["bf8c6e0e","hbf8c6e0e_0"],"19":["b1c559d9","hb1c559d9_0"],"20":["b7cf6b5","hb7cf6b5_0"],"21":["d4758d37","hd4758d37_0"],"22":["c7433eb6","hc7433eb6_0"],"23":["1e1a0865","h1e1a0865_0"],"24":["b1173bb2","hb1173bb2_0"],"25":["d73f2d7b","hd73f2d7b_0"],"26":["4334d79d","h4334d79d_0"],"27":["847d0282","h847d0282_0"],"28":["675bbe92","h675bbe92_0"],"29":["9de69aba","h9de69aba_0"],"30":["e28c45be","he28c45be_0"],"31":["2a4122a7","h2a4122a7_0"],"32":["573a4269","h573a4269_0"],"33":["7c6e84b7","h7c6e84b7_0"],"34":["86060556","h86060556_0"],"35":["7fc52ffb","h7fc52ffb_0"],"36":["832016c9","h832016c9_0"],"37":["5ea302b","h5ea302b_0"],"38":["b571848b","hb571848b_0"],"39":["eb4796ef","heb4796ef_0"],"40":["2abd10cc","h2abd10cc_0"],"41":["b315e26e","hb315e26e_0"],"42":["bcf03a4b","hbcf03a4b_0"],"43":["a50c4e2d","ha50c4e2d_0"],"44":["2b610f3e","h2b610f3e_0"],"45":["95f865cf","h95f865cf_0"],"46":["c670cc3d","hc670cc3d_0"],"47":["203a65d6","h203a65d6_0"],"48":["c0fddb75","hc0fddb75_0"],"49":["91df2d0c","h91df2d0c_0"],"50":["5778059f","h5778059f_0"],"51":["57b825b5","h57b825b5_0"],"52":["d48cad8d","hd48cad8d_0"],"53":["b3665aa4","hb3665aa4_0"],"54":["41fe32e9","h41fe32e9_0"],"55":["94f8643c","h94f8643c_0"],"56":["da111fcb","hda111fcb_0"],"57":["1347371d","h1347371d_0"],"58":["14bbc470","h14bbc470_0"],"59":["7a2a80b2","h7a2a80b2_0"],"60":["567b7f7c","h567b7f7c_0"],"61":["92a7fff4","h92a7fff4_0"],"62":["b96cd72c","hb96cd72c_0"],"63":["29bcf570","h29bcf570_0"],"64":["811c9dc5","ai-disclosure"],"65":["dc0b6beb","hdc0b6beb_0"],"66":["32a3eee5","h32a3eee5_0"],"67":["6d68c15f","h6d68c15f_0"],"68":["9179475a","h9179475a_0"],"69":["3aab2439","h3aab2439_0"],"70":["7ce811a5","h7ce811a5_0"],"71":["8c58f3f","h8c58f3f_0"],"72":["ebd5d7c4","hebd5d7c4_0"],"73":["abb73711","habb73711_0"],"74":["e311e13f","he311e13f_0"],"75":["81c7c5b","h81c7c5b_0"],"76":["cd28c893","hcd28c893_0"],"77":["2e85dadd","h2e85dadd_0"],"78":["9302f12f","h9302f12f_0"],"79":["3a8a806a","h3a8a806a_0"],"80":["4a6e73d3","h4a6e73d3_0"],"81":["63264af0","h63264af0_0"],"82":["825e4371","ha6f64067_0"],"83":["a3c1957e","h6ae2a809_0"],"84":["2a65c1b3","hb34af7e3_0"]},"i":["images/goodall-young.jpg","images/stone-tool.jpg","images/goodall-older.webp"]},"essay-edits-v5":{"t":{"0":["88551943","h28e4f758_0"],"1":["65803a19","h65803a19_0"],"2":["193642e3","h193642e3_0"],"3":["27743edb","h27743edb_0"],"4":["506461ea","h506461ea_0"],"5":["a2717500","ha2717500_0"],"7":["981d4ed8","h981d4ed8_0"],"8":["6cf6476a","h6cf6476a_0"],"9":["8bb4b923","h8bb4b923_0"],"10":["7bea762d","h7bea762d_0"],"11":["2ce1e106","h2ce1e106_0"],"12":["edf290c","hedf290c_0"],"13":["e53c1df2","he53c1df2_0"],"14":["1e07d879","hc7637999_0"],"15":["f9dc458b","hf9dc458b_0"],"16":["725ec33f","h725ec33f_0"],"17":["83a3ffff","hd09e1e3f_0"],"18":["bf8c6e0e","hbf8c6e0e_0"],"19":["b1c559d9","hb1c559d9_0"],"20":["b7cf6b5","hb7cf6b5_0"],"21":["520db817","hd4758d37_0"],"22":["c7433eb6","hc7433eb6_0"],"23":["1e1a0865","h1e1a0865_0"],"24":["b1173bb2","hb1173bb2_0"],"25":["d73f2d7b","hd73f2d7b_0"],"26":["4334d79d","h4334d79d_0"],"27":["87fb6562","h847d0282_0"],"28":["675bbe92","h675bbe92_0"],"29":["9de69aba","h9de69aba_0"],"30":["e28c45be","he28c45be_0"],"31":["2a4122a7","h2a4122a7_0"],"32":["573a4269","h573a4269_0"],"33":["7c6e84b7","h7c6e84b7_0"],"34":["86060556","h86060556_0"],"35":["7fc52ffb","h7fc52ffb_0"],"36":["832016c9","h832016c9_0"],"37":["5ea302b","h5ea302b_0"],"38":["b571848b","hb571848b_0"],"39":["eb4796ef","heb4796ef_0"],"40":["2abd10cc","h2abd10cc_0"],"41":["b315e26e","hb315e26e_0"],"42":["bcf03a4b","hbcf03a4b_0"],"43":["a50c4e2d","ha50c4e2d_0"],"44":["2b610f3e","h2b610f3e_0"],"45":["ae531f4f","h95f865cf_0"],"46":["c670cc3d","hc670cc3d_0"],"47":["203a65d6","h203a65d6_0"],"48":["c0fddb75","hc0fddb75_0"],"49":["91df2d0c","h91df2d0c_0"],"50":["5778059f","h5778059f_0"],"51":["57b825b5","h57b825b5_0"],"52":["d48cad8d","hd48cad8d_0"],"53":["b3665aa4","hb3665aa4_0"],"54":["41fe32e9","h41fe32e9_0"],"55":["94f8643c","h94f8643c_0"],"56":["da111fcb","hda111fcb_0"],"57":["1347371d","h1347371d_0"],"58":["14bbc470","h14bbc470_0"],"59":["7a2a80b2","h7a2a80b2_0"],"60":["7528b2fc","h567b7f7c_0"],"61":["92a7fff4","h92a7fff4_0"],"62":["b96cd72c","hb96cd72c_0"],"63":["29bcf570","h29bcf570_0"],"64":["811c9dc5","ai-disclosure"],"65":["dc0b6beb","hdc0b6beb_0"],"66":["32a3eee5","h32a3eee5_0"],"67":["6d68c15f","h6d68c15f_0"],"68":["9179475a","h9179475a_0"],"69":["3aab2439","h3aab2439_0"],"70":["7ce811a5","h7ce811a5_0"],"71":["8c58f3f","h8c58f3f_0"],"72":["ebd5d7c4","hebd5d7c4_0"],"73":["abb73711","habb73711_0"],"74":["e311e13f","he311e13f_0"],"75":["81c7c5b","h81c7c5b_0"],"76":["cd28c893","hcd28c893_0"],"77":["2e85dadd","h2e85dadd_0"],"78":["9302f12f","h9302f12f_0"],"79":["3a8a806a","h3a8a806a_0"],"80":["4a6e73d3","h4a6e73d3_0"],"81":["63264af0","h63264af0_0"],"82":["825e4371","ha6f64067_0"],"83":["a3c1957e","h6ae2a809_0"],"84":["2a65c1b3","hb34af7e3_0"]},"i":["images/goodall-young.jpg","images/stone-tool.jpg","images/goodall-older.webp"]},"essay-edits-v4":{"t":{"0":["88551943","h28e4f758_0"],"1":["65803a19","h65803a19_0"],"2":["193642e3","h193642e3_0"],"3":["27743edb","h27743edb_0"],"4":["506461ea","h506461ea_0"],"5":["a2717500","ha2717500_0"],"7":["981d4ed8","h981d4ed8_0"],"8":["6cf6476a","h6cf6476a_0"],"9":["8bb4b923","h8bb4b923_0"],"10":["7bea762d","h7bea762d_0"],"11":["2ce1e106","h2ce1e106_0"],"12":["edf290c","hedf290c_0"],"15":["1e07d879","hc7637999_0"],"16":["f9dc458b","hf9dc458b_0"],"17":["725ec33f","h725ec33f_0"],"18":["83a3ffff","hd09e1e3f_0"],"19":["bf8c6e0e","hbf8c6e0e_0"],"26":["b7cf6b5","hb7cf6b5_0"],"27":["520db817","hd4758d37_0"],"28":["c7433eb6","hc7433eb6_0"],"29":["1e1a0865","h1e1a0865_0"],"30":["b1173bb2","hb1173bb2_0"],"31":["d73f2d7b","hd73f2d7b_0"],"32":["4334d79d","h4334d79d_0"],"33":["87fb6562","h847d0282_0"],"34":["675bbe92","h675bbe92_0"],"35":["9de69aba","h9de69aba_0"],"36":["e28c45be","he28c45be_0"],"37":["2a4122a7","h2a4122a7_0"],"38":["573a4269","h573a4269_0"],"39":["7c6e84b7","h7c6e84b7_0"],"40":["86060556","h86060556_0"],"41":["7fc52ffb","h7fc52ffb_0"],"43":["832016c9","h832016c9_0"],"44":["5ea302b","h5ea302b_0"],"45":["b571848b","hb571848b_0"],"46":["eb4796ef","heb4796ef_0"],"47":["2abd10cc","h2abd10cc_0"],"48":["b315e26e","hb315e26e_0"],"49":["bcf03a4b","hbcf03a4b_0"],"50":["a50c4e2d","ha50c4e2d_0"],"51":["2b610f3e","h2b610f3e_0"],"52":["ae531f4f","h95f865cf_0"],"53":["c670cc3d","hc670cc3d_0"],"56":["203a65d6","h203a65d6_0"],"57":["c0fddb75","hc0fddb75_0"],"58":["91df2d0c","h91df2d0c_0"],"59":["5778059f","h5778059f_0"],"60":["57b825b5","h57b825b5_0"],"61":["d48cad8d","hd48cad8d_0"],"62":["b3665aa4","hb3665aa4_0"],"63":["41fe32e9","h41fe32e9_0"],"64":["94f8643c","h94f8643c_0"],"65":["da111fcb","hda111fcb_0"],"66":["1347371d","h1347371d_0"],"68":["14bbc470","h14bbc470_0"],"69":["7a2a80b2","h7a2a80b2_0"],"70":["7528b2fc","h567b7f7c_0"],"71":["92a7fff4","h92a7fff4_0"],"72":["b96cd72c","hb96cd72c_0"],"73":["29bcf570","h29bcf570_0"],"84":["a2c773d1","h28e4f758_0"],"85":["dc0b6beb","hdc0b6beb_0"],"86":["32a3eee5","h32a3eee5_0"],"87":["6d68c15f","h6d68c15f_0"],"88":["9179475a","h9179475a_0"],"89":["3aab2439","h3aab2439_0"],"90":["7ce811a5","h7ce811a5_0"],"91":["8c58f3f","h8c58f3f_0"],"92":["ebd5d7c4","hebd5d7c4_0"],"93":["abb73711","habb73711_0"],"94":["e311e13f","he311e13f_0"],"95":["81c7c5b","h81c7c5b_0"],"96":["cd28c893","hcd28c893_0"],"97":["2e85dadd","h2e85dadd_0"],"98":["9302f12f","h9302f12f_0"],"99":["3a8a806a","h3a8a806a_0"],"100":["4a6e73d3","h4a6e73d3_0"],"101":["63264af0","h63264af0_0"],"102":["825e4371","ha6f64067_0"],"103":["a3c1957e","h6ae2a809_0"],"104":["2a65c1b3","hb34af7e3_0"]},"i":["images/goodall-young.jpg","images/stone-tool.jpg","images/goodall-older.webp","images/goodall-young.jpg","images/stone-tool.jpg","images/goodall-older.webp"]},"essay-edits-v3":{"t":{"0":["88551943","h28e4f758_0"],"1":["65803a19","h65803a19_0"],"2":["193642e3","h193642e3_0"],"3":["27743edb","h27743edb_0"],"4":["506461ea","h506461ea_0"],"5":["a2717500","ha2717500_0"],"7":["981d4ed8","h981d4ed8_0"],"8":["6cf6476a","h6cf6476a_0"],"9":["8bb4b923","h8bb4b923_0"],"10":["7bea762d","h7bea762d_0"],"11":["2ce1e106","h2ce1e106_0"],"12":["edf290c","hedf290c_0"],"15":["1e07d879","hc7637999_0"],"16":["f9dc458b","hf9dc458b_0"],"17":["725ec33f","h725ec33f_0"],"18":["83a3ffff","hd09e1e3f_0"],"19":["bf8c6e0e","hbf8c6e0e_0"],"26":["b7cf6b5","hb7cf6b5_0"],"27":["520db817","hd4758d37_0"],"28":["c7433eb6","hc7433eb6_0"],"30":["b1173bb2","hb1173bb2_0"],"31":["d73f2d7b","hd73f2d7b_0"],"32":["4334d79d","h4334d79d_0"],"33":["87fb6562","h847d0282_0"],"34":["675bbe92","h675bbe92_0"],"35":["9de69aba","h9de69aba_0"],"36":["e28c45be","he28c45be_0"],"37":["2a4122a7","h2a4122a7_0"],"38":["573a4269","h573a4269_0"],"39":["7c6e84b7","h7c6e84b7_0"],"40":["86060556","h86060556_0"],"41":["7fc52ffb","h7fc52ffb_0"],"43":["832016c9","h832016c9_0"],"44":["5ea302b","h5ea302b_0"],"45":["b571848b","hb571848b_0"],"46":["eb4796ef","heb4796ef_0"],"47":["2abd10cc","h2abd10cc_0"],"48":["b315e26e","hb315e26e_0"],"49":["bcf03a4b","hbcf03a4b_0"],"50":["a50c4e2d","ha50c4e2d_0"],"51":["2b610f3e","h2b610f3e_0"],"52":["ae531f4f","h95f865cf_0"],"53":["c670cc3d","hc670cc3d_0"],"56":["203a65d6","h203a65d6_0"],"57":["c0fddb75","hc0fddb75_0"],"58":["91df2d0c","h91df2d0c_0"],"59":["5778059f","h5778059f_0"],"60":["57b825b5","h57b825b5_0"],"61":["d48cad8d","hd48cad8d_0"],"62":["b3665aa4","hb3665aa4_0"],"63":["41fe32e9","h41fe32e9_0"],"64":["94f8643c","h94f8643c_0"],"65":["da111fcb","hda111fcb_0"],"66":["1347371d","h1347371d_0"],"68":["14bbc470","h14bbc470_0"],"69":["7a2a80b2","h7a2a80b2_0"],"70":["7528b2fc","h567b7f7c_0"],"71":["92a7fff4","h92a7fff4_0"],"72":["b96cd72c","hb96cd72c_0"],"73":["dc0b6beb","hdc0b6beb_0"],"74":["32a3eee5","h32a3eee5_0"],"75":["6d68c15f","h6d68c15f_0"],"76":["9179475a","h9179475a_0"],"77":["3aab2439","h3aab2439_0"],"78":["7ce811a5","h7ce811a5_0"],"79":["8c58f3f","h8c58f3f_0"],"80":["ebd5d7c4","hebd5d7c4_0"],"81":["abb73711","habb73711_0"],"82":["e311e13f","he311e13f_0"],"83":["81c7c5b","h81c7c5b_0"],"84":["cd28c893","hcd28c893_0"],"85":["2e85dadd","h2e85dadd_0"],"86":["9302f12f","h9302f12f_0"],"87":["3a8a806a","h3a8a806a_0"],"88":["4a6e73d3","h4a6e73d3_0"],"89":["63264af0","h63264af0_0"],"90":["825e4371","ha6f64067_0"],"91":["a3c1957e","h6ae2a809_0"],"92":["2a65c1b3","hb34af7e3_0"],"93":["29bcf570","h29bcf570_0"]},"i":["images/goodall-young.jpg","images/stone-tool.jpg","images/goodall-older.webp","images/goodall-young.jpg","images/stone-tool.jpg","images/goodall-older.webp"]},"essay-edits-v2":{"t":{"0":["88551943","h28e4f758_0"],"1":["65803a19","h65803a19_0"],"2":["193642e3","h193642e3_0"],"3":["27743edb","h27743edb_0"],"4":["506461ea","h506461ea_0"],"5":["a2717500","ha2717500_0"],"6":["981d4ed8","h981d4ed8_0"],"7":["6cf6476a","h6cf6476a_0"],"8":["8bb4b923","h8bb4b923_0"],"9":["7bea762d","h7bea762d_0"],"10":["2ce1e106","h2ce1e106_0"],"11":["edf290c","hedf290c_0"],"14":["1e07d879","hc7637999_0"],"15":["f9dc458b","hf9dc458b_0"],"16":["725ec33f","h725ec33f_0"],"17":["83a3ffff","hd09e1e3f_0"],"18":["bf8c6e0e","hbf8c6e0e_0"],"25":["b7cf6b5","hb7cf6b5_0"],"26":["520db817","hd4758d37_0"],"27":["c7433eb6","hc7433eb6_0"],"29":["b1173bb2","hb1173bb2_0"],"30":["d73f2d7b","hd73f2d7b_0"],"31":["4334d79d","h4334d79d_0"],"32":["87fb6562","h847d0282_0"],"33":["675bbe92","h675bbe92_0"],"34":["9de69aba","h9de69aba_0"],"35":["eb4796ef","heb4796ef_0"],"36":["5778059f","h5778059f_0"],"37":["e28c45be","he28c45be_0"],"38":["2a4122a7","h2a4122a7_0"],"39":["573a4269","h573a4269_0"],"40":["7c6e84b7","h7c6e84b7_0"],"41":["86060556","h86060556_0"],"42":["7fc52ffb","h7fc52ffb_0"],"44":["832016c9","h832016c9_0"],"45":["5ea302b","h5ea302b_0"],"46":["b571848b","hb571848b_0"],"47":["2abd10cc","h2abd10cc_0"],"48":["b315e26e","hb315e26e_0"],"49":["bcf03a4b","hbcf03a4b_0"],"50":["a50c4e2d","ha50c4e2d_0"],"51":["2b610f3e","h2b610f3e_0"],"52":["ae531f4f","h95f865cf_0"],"53":["c670cc3d","hc670cc3d_0"],"56":["203a65d6","h203a65d6_0"],"57":["c0fddb75","hc0fddb75_0"],"58":["91df2d0c","h91df2d0c_0"],"59":["57b825b5","h57b825b5_0"],"60":["d48cad8d","hd48cad8d_0"],"61":["b3665aa4","hb3665aa4_0"],"62":["41fe32e9","h41fe32e9_0"],"63":["94f8643c","h94f8643c_0"],"64":["da111fcb","hda111fcb_0"],"65":["1347371d","h1347371d_0"],"67":["14bbc470","h14bbc470_0"],"68":["7a2a80b2","h7a2a80b2_0"],"69":["7528b2fc","h567b7f7c_0"],"70":["92a7fff4","h92a7fff4_0"],"71":["b96cd72c","hb96cd72c_0"],"72":["dc0b6beb","hdc0b6beb_0"],"73":["32a3eee5","h32a3eee5_0"],"74":["6d68c15f","h6d68c15f_0"],"75":["9179475a","h9179475a_0"],"76":["3aab2439","h3aab2439_0"],"77":["7ce811a5","h7ce811a5_0"],"78":["8c58f3f","h8c58f3f_0"],"79":["ebd5d7c4","hebd5d7c4_0"],"80":["abb73711","habb73711_0"],"81":["e311e13f","he311e13f_0"],"82":["81c7c5b","h81c7c5b_0"],"83":["cd28c893","hcd28c893_0"],"84":["2e85dadd","h2e85dadd_0"],"85":["9302f12f","h9302f12f_0"],"86":["3a8a806a","h3a8a806a_0"],"87":["4a6e73d3","h4a6e73d3_0"],"88":["63264af0","h63264af0_0"],"89":["825e4371","ha6f64067_0"],"90":["a3c1957e","h6ae2a809_0"],"91":["2a65c1b3","hb34af7e3_0"],"92":["29bcf570","h29bcf570_0"]},"i":["images/goodall-young.jpg","images/stone-tool.jpg","images/goodall-older.webp","images/goodall-young.jpg","images/stone-tool.jpg","images/goodall-older.webp"]}};
+const msg=t=>{$('#msg').textContent=t};
+function readStore(){
+  let st;try{st=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+  st=st&&typeof st==='object'?st:{};st.t=st.t||{};st.i=st.i||{};
+  if(false){
+    for(const [k,m] of Object.entries(OLD)){
+      let d;try{d=JSON.parse(localStorage.getItem(k)||'null')}catch(e){}
+      if(!d)continue;
+      (d.t||[]).forEach((h,ix)=>{const e=m.t[ix];if(!e||h==null)return;if(fnv(textOf(h))===e[0])return;if(!(e[1] in st.t))st.t[e[1]]=h});
+      (d.i||[]).forEach((src,ix)=>{const def=m.i[ix];if(!src||!def||src===def)return;if(!(def in st.i))st.i[def]=src});
+    }
+    st.migrated=1;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
+  }
+  return st;
+}
+function load(){
+  const st=readStore();
+  editable.forEach(el=>{const h=st.t[keyOf.get(el)];if(h!=null)el.innerHTML=h});
+  imgs.forEach((im,ix)=>{const src=st.i[imgDef[ix]];if(src)im.src=src});
+  $$('#outline a').forEach(a=>{const h=document.getElementById(a.dataset.id)?.querySelector(':scope>.hd>h2, :scope>.hd>h3, :scope>h2');if(h)a.innerHTML=h.innerHTML});
+}
+load();
+let dirty=false;
+$('#edit').onclick=()=>{
+  const on=document.body.classList.toggle('editing');
+  editable.forEach(el=>on?el.setAttribute('contenteditable','true'):el.removeAttribute('contenteditable'));
+  $('#edit').textContent=on?'Stop editing':'Edit text & images';
+  msg(on?'Editing: click any text to type. Click an image to replace it.':'Editing off. Remember to Save.');
+};
+let autoT=null;
+document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('[contenteditable=true]')){dirty=true;clearTimeout(autoT);autoT=setTimeout(()=>save(true),700)}});
+addEventListener('pagehide',()=>{if(dirty)save(true)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&dirty)save(true)});
+$('#save').onclick=()=>save(false);
+function save(quiet){
+  const t={},i={},onPage=new Set(keyOf.values());
+  try{const old=JSON.parse(localStorage.getItem(KEY)||'null');if(old&&old.t)for(const [k,h] of Object.entries(old.t))if(!onPage.has(k))t[k]=h}catch(e){}
+  editable.forEach(el=>{if(el.innerHTML!==defHTML.get(el))t[keyOf.get(el)]=el.innerHTML});
+  imgs.forEach((im,ix)=>{const src=im.getAttribute('src');if(src!==imgDef[ix])i[imgDef[ix]]=src});
+  try{const prev=localStorage.getItem(KEY);if(prev&&!quiet)localStorage.setItem(KEY+'-previous',prev);
+    localStorage.setItem(KEY,JSON.stringify({t,i,migrated:1,at:new Date().toLocaleString()}));dirty=false;msg(quiet?'Saved automatically in this browser.':'Saved in this browser. Use Download HTML or Copy HTML to make it permanent for everyone.')}
+  catch(e){msg('Could not save here (storage full or blocked). Use Copy HTML instead.')}
+};
+$('#reset').onclick=()=>{try{const prev=localStorage.getItem(KEY);if(prev)localStorage.setItem(KEY+'-backup-'+Date.now(),prev);localStorage.setItem(KEY,JSON.stringify({t:{},i:{},migrated:1}))}catch(e){}location.reload()};
+// list every saved edit this browser still holds, from any version, so it can be copied out
+const known=new Set();editable.forEach(el=>known.add(fnv(norm(textOf(defHTML.get(el))))));
+Object.values(OLD).forEach(m=>Object.values(m.t).forEach(e=>known.add(e[0])));
+const startOf=new Map();editable.forEach(el=>startOf.set(keyOf.get(el),norm(textOf(defHTML.get(el))).slice(0,70)));
+function findAll(){
+  const out=[],seenTxt=new Set();
+  let keys=[];try{for(let n=0;n<localStorage.length;n++){const k=localStorage.key(n);if(k&&k.startsWith('essay-edits'))keys.push(k)}}catch(e){}
+  keys.sort((a,b)=>a===KEY?-1:b===KEY?1:a<b?1:-1);
+  for(const k of keys){
+    let d;try{d=JSON.parse(localStorage.getItem(k)||'null')}catch(e){}
+    if(!d||!d.t)continue;
+    const add=(where,h)=>{const txt=norm(textOf(h));if(!txt||seenTxt.has(txt))return;seenTxt.add(txt);out.push(`[${k}${d.at?' · saved '+d.at:''}]\n${where}\n${txt}\n`)};
+    if(Array.isArray(d.t)){d.t.forEach(h=>{if(h!=null&&!known.has(fnv(textOf(h))))add('(paragraph from an earlier version)',h)})}
+    else Object.entries(d.t).forEach(([key,h])=>add(key==='ai-disclosure'?'AI Disclosure':key.startsWith('cap-')?'Caption: '+key.slice(4):startOf.get(key)?'Replaces: “'+startOf.get(key)+'…”':'(paragraph no longer on the page)',h));
+  }
+  return out.length?out.join('\n'):'No saved text edits were found in this browser. If you edited in a different browser, window or app, open the page there and press this button again.';
+}
+const fdlg=$('#founddlg');
+$('#found').onclick=()=>{$('#foundtxt').value=findAll();fdlg.classList.add('on');$('#foundtxt').focus()};
+$('#foundclose').onclick=()=>fdlg.classList.remove('on');
+fdlg.addEventListener('keydown',e=>{if(e.key==='Escape')fdlg.classList.remove('on')});
+$('#foundcopy').onclick=async()=>{try{await navigator.clipboard.writeText($('#foundtxt').value);msg('Copied. Paste it to Claude.')}catch(e){$('#foundtxt').select();msg('Copy was blocked. The text is selected: press Cmd+C.')}};
+function html(){
+  const doc=document.documentElement.cloneNode(true);
+  doc.querySelectorAll('[contenteditable]').forEach(el=>el.removeAttribute('contenteditable'));
+  doc.querySelectorAll('#essay .sec').forEach(d=>{const on=d.id==='introduction';d.classList.toggle('open',on);d.querySelector(':scope>.body, :scope>.panel').hidden=!on;d.querySelector(':scope>.hd>.tog').setAttribute('aria-expanded',on?'true':'false')});
+  doc.querySelector('body').classList.remove('editing','tools','learn-view');doc.querySelector('#essay').hidden=false;doc.querySelector('#learning').hidden=true;doc.querySelector('#reslist').replaceChildren();doc.querySelector('#resdlg').removeAttribute('open');doc.querySelector('#resdlg').classList.remove('fallback');doc.querySelector('#resnote').textContent='';
+  doc.querySelector('#bar').style.width='0';doc.querySelector('#outline').innerHTML='';doc.querySelectorAll('.rv').forEach(el=>el.classList.remove('rv','in'));
+  doc.removeAttribute('data-theme');
+  return '<!DOCTYPE html>\n'+doc.outerHTML;
+}
+$('#export').onclick=()=>{
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html()],{type:'text/html'}));a.download='index.html';document.body.append(a);a.click();a.remove();
+    msg('Downloaded index.html. Replace the old file with it (keep the images folder). If nothing downloaded, use Copy HTML.')}
+  catch(e){msg('Download blocked here. Use Copy HTML instead.')}
+};
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(html());msg('Copied the full page HTML. Paste it over index.html.')}catch(e){msg('Copy was blocked by this browser.')}};
+
+// image replacement
+let target=null;const dlg=$('#imgdlg');
+document.addEventListener('click',e=>{
+  const im=e.target.closest('main img');
+  if(im&&editing()){target=im;$('#imgurl').value='';$('#imgfile').value='';dlg.classList.add('on');$('#imgfile').focus()}
+});
+function closeDlg(){dlg.classList.remove('on');if(target)target.focus?.()}
+$('#imgcancel').onclick=closeDlg;
+dlg.addEventListener('keydown',e=>{if(e.key==='Escape')closeDlg()});
+function shrink(file){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=rej;r.onload=()=>{const im=new Image();im.onload=()=>{
+  const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+  c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.85))};im.onerror=rej;im.src=r.result};r.readAsDataURL(file)})}
+$('#imgok').onclick=async()=>{
+  const f=$('#imgfile').files[0],u=$('#imgurl').value.trim();
+  try{if(f)target.src=await shrink(f);else if(u)target.src=u;else return;dirty=true;msg('Image replaced. Click Save to keep it.')}
+  catch(e){msg('That image could not be read.')}
+  dlg.classList.remove('on');
+};
+addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+if(location.hash==='#edit')document.body.classList.add('tools');
+
+// ---- Continued Learning: shared sources of learning ----
+(function(){
+  const list=$('#reslist'),note=$('#resnote'),form=$('#resform'),plus=$('#addres'),send=$('#rsubmit');
+  let db=null,user=null,assets=null,me=null,admin=false,items=[],busy=false,edit=null;
+  const say=t=>{note.textContent=t||''};
+  const isWeb=u=>typeof u==='string'&&/^https:\/\//i.test(u);
+  const isBlob=u=>typeof u==='string'&&u.startsWith('/_blob/');
+  const dlg=$('#resdlg');
+  function showForm(on){
+    if(on){if(dlg.showModal){try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}}else{dlg.classList.add('fallback');dlg.setAttribute('open','')}$('#rtitle').focus()}
+    else{if(dlg.close&&dlg.open)dlg.close();else dlg.removeAttribute('open');endEdit();plus.focus()}
+  }
+  function endEdit(){if(edit){edit=null;form.reset()}send.textContent='Add';dlg.setAttribute('aria-label','Add a source of learning')}
+  function startEdit(it){
+    edit=it;form.reset();
+    $('#rtitle').value=it.title||'';$('#rform').value=it.form||'';$('#raccess').value=it.access||'';$('#rurl').value=it.url||'';$('#rlearn').value=it.learned||'';
+    send.textContent='Save';dlg.setAttribute('aria-label','Edit '+(it.title||''));showForm(true);
+  }
+  // draft: what is typed is kept until Add or Cancel, even if the window closes or the page reloads
+  const DK='learning-draft',DF=['rtitle','rform','raccess','rurl','rlearn'];
+  const saveDraft=()=>{if(edit)return;try{const d={};for(const f of DF)d[f]=$('#'+f).value;if(DF.some(f=>d[f]))localStorage.setItem(DK,JSON.stringify(d));else localStorage.removeItem(DK)}catch(e){}};
+  const loadDraft=()=>{try{const d=JSON.parse(localStorage.getItem(DK)||'null');if(d)for(const f of DF)if(typeof d[f]==='string'&&!$('#'+f).value)$('#'+f).value=d[f]}catch(e){}};
+  const clearDraft=()=>{form.reset();try{localStorage.removeItem(DK)}catch(e){}};
+  form.addEventListener('input',saveDraft);
+  plus.onclick=()=>{endEdit();loadDraft();showForm(true)};
+  $('#rcancel').onclick=()=>{if(edit)endEdit();else clearDraft();showForm(false)};
+  dlg.addEventListener('cancel',()=>{saveDraft();endEdit();setTimeout(()=>plus.focus())});
+  dlg.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dlg.showModal){saveDraft();showForm(false)}});
+  function render(){
+    list.replaceChildren();
+    for(const it of items){
+      const card=document.createElement('article');card.className='res';
+      const h=document.createElement('h2');const link=isWeb(it.url)?it.url:(isBlob(it.fileUrl)?it.fileUrl:null);
+      if(link){const a=document.createElement('a');a.href=link;a.target='_blank';a.rel='noopener';a.textContent=it.title||link;h.append(a)}else h.textContent=it.title||'';
+      card.append(h);
+      if(isBlob(it.fileUrl)&&/^image\//.test(it.fileType||'')){const im=document.createElement('img');im.src=it.fileUrl;im.alt=it.title||'';card.append(im)}
+      else if(isBlob(it.fileUrl)&&/^video\//.test(it.fileType||'')){const v=document.createElement('video');v.src=it.fileUrl;v.controls=true;v.preload='metadata';v.setAttribute('aria-label',it.title||'');card.append(v)}
+      if(isWeb(it.url)&&isBlob(it.fileUrl)&&!/^(image|video)\//.test(it.fileType||'')){const a=document.createElement('a');a.href=it.fileUrl;a.target='_blank';a.rel='noopener';a.textContent=it.fileName||it.title||'';card.append(a)}
+      const fm=(it.form||'').trim(),ac=(it.access||'').trim();
+      if(fm||ac){const dl=document.createElement('dl');dl.className='meta';for(const [k,v] of [['Form of media',fm],['How to access',ac]])if(v){const dt=document.createElement('dt');dt.textContent=k;const dd=document.createElement('dd');dd.textContent=v;dl.append(dt,dd)}card.append(dl)}
+      const p=document.createElement('p');p.className='learned';p.textContent=it.learned||'';card.append(p);
+      if(me&&(it.owner===me||admin)){
+        const row=document.createElement('div');row.className='acts';
+        const e=document.createElement('button');e.type='button';e.className='del ed';e.textContent='Edit';e.setAttribute('aria-label','Edit '+(it.title||''));e.onclick=()=>startEdit(it);
+        const b=document.createElement('button');b.type='button';b.className='del';b.textContent='Remove';b.setAttribute('aria-label','Remove '+(it.title||''));b.onclick=()=>remove(it);
+        row.append(e,b);card.append(row)}
+      list.append(card);
+    }
+  }
+  async function myItems(owner){const snap=await db.doc('resources/'+owner).get();const d=snap.exists?snap.data():null;return d&&Array.isArray(d.items)?d.items.map(x=>({...x})):[]}
+  async function remove(it){
+    if(busy)return;busy=true;say('Removing…');
+    try{const arr=(await myItems(it.owner)).filter(x=>x.id!==it.id);await db.doc('resources/'+it.owner).set({items:arr});say('')}
+    catch(e){say('Could not remove it. Try again.')}
+    busy=false;
+  }
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();if(busy||!db||!me)return;
+    const title=$('#rtitle').value.trim(),url=$('#rurl').value.trim(),learned=$('#rlearn').value.trim(),file=$('#rfile').files[0],fm=$('#rform').value.trim(),ac=$('#raccess').value.trim();
+    if(!title||!learned)return;
+    if(url&&!isWeb(url)){say('Links need to start with https://');$('#rurl').focus();return}
+    if(edit){
+      const was=edit;busy=true;send.disabled=true;say('Saving…');
+      try{
+        const arr=await myItems(was.owner);const it=arr.find(x=>x.id===was.id);if(!it)throw new Error('gone');
+        it.title=title;it.learned=learned;it.edited=Date.now();
+        for(const [k,v] of [['url',url],['form',fm],['access',ac]]){if(v)it[k]=v;else delete it[k]}
+        if(file){if(!assets)throw new Error('no uploads');const up=await assets.upload(file);it.fileUrl='/_blob/'+up.id;it.fileType=up.contentType||file.type||'';it.fileName=file.name}
+        await db.doc('resources/'+was.owner).set({items:arr});
+        showForm(false);say('Saved.');
+      }catch(err){say(file&&!assets?'Uploads are not available for your account here; add a link instead.':'Could not save it. Try again.')}
+      busy=false;send.disabled=false;return;
+    }
+    busy=true;send.disabled=true;say('Adding…');
+    try{
+      const it={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),title,learned,at:Date.now()};
+      if(url)it.url=url;
+      if(fm)it.form=fm;
+      if(ac)it.access=ac;
+      if(file){if(!assets)throw new Error('no uploads');const up=await assets.upload(file);it.fileUrl='/_blob/'+up.id;it.fileType=up.contentType||file.type||'';it.fileName=file.name}
+      const arr=await myItems(me);arr.push(it);await db.doc('resources/'+me).set({items:arr});
+      clearDraft();showForm(false);say('Added.');
+    }catch(err){say(file&&!assets?'Uploads are not available for your account here; add a link instead.':'Could not add it. Try again.')}
+    busy=false;send.disabled=false;
+  });
+  (async()=>{
+    const C=window.claude;
+    if(!C||!C.use){plus.hidden=true;say('Sources of learning can be added on the published page.');return}
+    const t=setTimeout(()=>say('Still connecting…'),10000);
+    try{[db,user,assets]=await Promise.all([C.use('db'),C.use('user'),C.use('assets')])}catch(e){}
+    if(!db){clearTimeout(t);plus.hidden=true;say('Sign in to see and add sources of learning.');return}
+    try{me=user?await user.id():null;admin=user?(await user.isOwner())||(await user.canEdit()):false}catch(e){}
+    if(user&&user.can){try{const ok=await user.can('data.write');if(ok===false)plus.hidden=true}catch(e){}}
+    if(!assets)$('#rfile').closest('form').querySelector('label[for=rfile]').hidden=$('#rfile').hidden=true;
+    db.collection('resources').onSnapshot(snap=>{
+      clearTimeout(t);
+      items=snap.docs.flatMap(d=>{const x=d.data();return Array.isArray(x.items)?x.items.map(i=>({...i,owner:d.id})):[]}).sort((a,b)=>(b.at||0)-(a.at||0));
+      render();if(note.textContent==='Still connecting…')say('');
+    },()=>{clearTimeout(t);say('Could not load the list. Reload to try again.')});
+  })();
+})();
+fromHash();
+}
+</script>
+</body>
+</html>
