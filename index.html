@@ -709,7 +709,11 @@ if(location.hash==='#edit')document.body.classList.add('tools');
   });
   (async()=>{
     const C=window.claude;
-    if(!C||!C.use){plus.hidden=true;say('Sources of learning can be added on the published page.');return}
+    if(!C||!C.use){
+      const HOME='https://claude.ai/artifact/1KLvvfL6893fiooECZXx1r';
+      plus.removeAttribute('aria-controls');plus.removeAttribute('aria-haspopup');plus.onclick=()=>window.open(HOME,'_blank','noopener');
+      const l=document.createElement('a');l.href=HOME;l.target='_blank';l.rel='noopener';l.textContent='published page';
+      note.replaceChildren('Sources of learning can be added on the ',l,'.');return}
     const t=setTimeout(()=>say('Still connecting…'),10000);
     try{[db,user,assets]=await Promise.all([C.use('db'),C.use('user'),C.use('assets')])}catch(e){}
     if(!db){clearTimeout(t);plus.hidden=true;say('Sign in to see and add sources of learning.');return}
