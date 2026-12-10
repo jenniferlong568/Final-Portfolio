@@ -87,7 +87,6 @@ body.learn-view #openAll,body.learn-view #closeAll,body.learn-view .outline{disp
 main{margin:0;padding:clamp(24px,3vw,48px) max(2.5vw,14px) 120px;display:grid;grid-template-columns:minmax(0,1fr);gap:48px}
 @media(min-width:1100px){main{grid-template-columns:290px minmax(0,1fr);padding-left:0;gap:clamp(40px,4vw,72px)}}
 #essay{width:100%;max-width:1440px;margin:0 auto}
-.outline,.tabs a{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 .outline{display:none}
 @media(min-width:1100px){.outline{display:block;position:sticky;top:61px;align-self:start;height:calc(100vh - 61px);margin-top:calc(-1*clamp(24px,3vw,48px));overflow:auto;font-size:16px;line-height:1.4;background:var(--wash);border-right:1px solid var(--hair);padding:28px 18px 40px 10px;box-sizing:border-box}}
 .outline a{display:block;padding:7px 0 7px 30px;margin-left:-1px;border-left:3px solid transparent;color:var(--soft);text-decoration:none;transition:color .2s,border-color .2s}
@@ -96,10 +95,14 @@ main{margin:0;padding:clamp(24px,3vw,48px) max(2.5vw,14px) 120px;display:grid;gr
 .outline .og.sm{margin-top:16px;padding-top:14px;border-top:2px solid var(--acc)}
 .group{text-indent:0;margin:clamp(8px,2vw,16px) 0 clamp(20px,3vw,32px);font-weight:800;color:var(--soft);font-size:clamp(1.35rem,2.4vw,1.75rem);line-height:1.3;letter-spacing:.16em;text-transform:uppercase;text-align:center;display:flex;align-items:center;gap:clamp(12px,2vw,24px)}
 .group::before,.group::after{content:"";flex:1;border-top:2px solid var(--hair)}
-.golearn{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);border-color:var(--plum);border-left-width:6px;background:color-mix(in srgb,var(--plum) 7%,var(--bg));transition:transform .15s,box-shadow .15s}
-.golearn:hover{transform:translateY(-2px)}
-.golearn .gh{font-weight:700;font-size:1.3rem;color:var(--plum)}
-.golearn .gt{font-size:1.15rem;text-decoration:underline;text-decoration-color:var(--plum);text-underline-offset:4px}
+.golearn{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:28px 0 4px;padding:10px 0 10px 18px;border-left:3px solid var(--plum);text-decoration:none;color:var(--ink);transition:transform .15s}
+.bq{margin:18px 0 18px .5in;padding:0}.bq p{text-indent:0;margin:0}
+p.cont{text-indent:0}
+.brk{border:0;width:72px;margin:clamp(28px,3vw,40px) auto;border-top:2px solid color-mix(in srgb,var(--c) 45%,transparent)}
+@media(max-width:600px){.bq{margin-left:.3in}}
+.golearn:hover{transform:translateX(3px)}
+.golearn .gh{font-weight:700;font-size:1.1rem;color:var(--plum)}
+.golearn .gt{font-size:1.1rem;text-decoration:underline;text-decoration-color:var(--plum);text-underline-offset:4px}
 @media(prefers-reduced-motion:reduce){.golearn,.golearn:hover{transition:none;transform:none}}
 .outline a{border-left-color:color-mix(in srgb,var(--c,var(--soft)) 40%,transparent)}
 .outline a.l2{padding-left:46px;font-size:15px;display:none}.outline a.l2.show{display:block}
@@ -312,7 +315,9 @@ body.editing main img{cursor:pointer;outline:3px dashed var(--link)}
 
   <section class="sub" id="meaning"><div class="hd"><h3 id="meaning-h"><span class="num" aria-hidden="true">3</span>Impact</h3></div><div class="panel" id="meaning-b">
     <p class="lead">AI remains a tool for humans when its ability to make change is realized.</p>
-    <p>In dismissal of computers from the symbiosis equation and the requirement of control over our tools, there is the risk of lowering the meaning and impact of computers and AI. In this sense, I agree with Hayles <a class="cite" href="#references" data-r="hayles">(2025)</a>, who states, “We Homo Sapiens like to see ourselves as the active ones in dominating our partnership… when nonhuman forces become cognitive and, in the case of computational media, powerfully so, the fantasies of control become risky and extreme, and they tempt people into experiments and arrangements they think they can control—until they can’t” (p. 14). A way to assuage this is to maintain that tools, no matter how simple or complex, need to be understood as change makers, as things that can affect other people.</p>
+    <p>In dismissal of computers from the symbiosis equation and the requirement of control over our tools, there is the risk of lowering the meaning and impact of computers and AI. In this sense, I agree with Hayles <a class="cite" href="#references" data-r="hayles">(2025)</a>, who states,</p>
+    <blockquote class="bq"><p>We Homo Sapiens like to see ourselves as the active ones in dominating our partnership… when nonhuman forces become cognitive and, in the case of computational media, powerfully so, the fantasies of control become risky and extreme, and they tempt people into experiments and arrangements they think they can control—until they can’t. (p. 14)</p></blockquote>
+    <p class="cont">A way to assuage this is to maintain that tools, no matter how simple or complex, need to be understood as change makers, as things that can affect other people.</p>
     <p>It is unrealistic that all works of the creative process using AI are tools that work towards the common good. A lot of creative acts are for, or often start as, enjoyment and exploration. In this course, for “games” and “magic”. But a step towards the common good and protecting against harmful use is understanding the cost of use and the output’s potential to be used in the future. This is essential for AI use, which has steep environmental and sociological costs.</p>
     <p>This is something that Weizenbaum thought about, “wrestling with the complexity” of the idea that many of his academic colleagues researching AI did not care about what purposes they would serve <a class="cite" href="#references" data-r="tarnoff">(Tarnoff, 2023)</a>.</p>
     <div class="tb hammer">
@@ -321,9 +326,10 @@ body.editing main img{cursor:pointer;outline:3px dashed var(--link)}
     </div>
     <p>One way to fully understand the meaningfulness of a product of a creative process is collaboration with others. In this course, the required sharing builds in a public space and the collaborative environment for building and testing served this purpose.</p>
     <p>The game creations helped illuminate the importance of collaboration. Will anyone play <a href="https://claude.ai/artifact/4qGoPUTZhWA6Zp63UZuMdv" target="_blank" rel="noopener">Dodge the Deans</a> again? Doubtful. But having others playtest it showed that it has the potential to be used.</p>
-    <p>Understanding the cost and consequences of an action is a part of what wisdom means. I think the Balance Theory of Wisdom is particularly apt for AI use in the creative process. In this theory, one with wisdom is able to balance timeframes (how should I balance short-term interests and long-term consequences?), interests (what are the implications for self, others and the larger community?), and environmental responses (what is the most appropriate context for this?) <a class="cite" href="#references" data-r="sternberg">(Sternberg, 1998)</a>.</p>
+    <hr class="brk">
+    <p>Understanding the cost and consequences of an action is a part of what wisdom means. I think the Balance Theory of Wisdom is particularly apt for AI use in the creative process. In this theory, one with wisdom is able to balance <strong>timeframes</strong> (how should I balance short-term interests and long-term consequences?), <strong>interests</strong> (what are the implications for self, others and the larger community?), and <strong>environmental responses</strong> (what is the most appropriate context for this?) <a class="cite" href="#references" data-r="sternberg">(Sternberg, 1998)</a>.</p>
     <p>Modern tools like AI are tricky for the human brain, from the evolutionary standpoint. We were made to consider and protect the people closest to us. Our. Yet, our tools now have far-reaching consequences across the entire planet. I found intentional learning through reading and media was essential to bring forward issues outside of my immediate environment, from the danger of automating racism to environmental and political destruction (<a class="cite" href="#references" data-r="benjamin">Benjamin, 2019</a>; <a class="cite" href="#references" data-r="hao">Hao, 2025</a>). Through this learning and discussion with my classmates, I feel I know more about the cost of this tool to us. I feel I move closer to an ability to consider these balances and the necessity for continued learning about this tool, especially due to the rapid developments of the tool's capability.</p>
-    <a class="tb golearn" href="#learning"><span class="gh">Continued Learning</span><span class="gt">Learning How to Use AI as a Tool →</span></a>
+    <a class="golearn" href="#learning"><span class="gh">Continued Learning</span><span class="gt">Learning How to Use AI as a Tool →</span></a>
   </div></section>
 
 </div></section>
